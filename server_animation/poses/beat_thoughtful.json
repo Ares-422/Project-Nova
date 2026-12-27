@@ -1,0 +1,17 @@
+{
+  "name": "Beat Thoughtful",
+  "version": "1.0",
+  "description": "Curious lean with one hand near the face",
+  "offsets": {"hips": {"x": 3}, "spine": {"x": 4}, "chest": {"x": 4}, "head": {"x": 8, "y": -8, "z": 7}},
+  "absolute": {
+    "leftUpperArm": {"x": 51, "y": -60, "z": -13},
+    "leftLowerArm": {"x": 0, "y": -113, "z": 0},
+    "rightUpperArm": {"x": -20, "y": 48, "z": 56},
+    "rightLowerArm": {"x": 0, "y": 144, "z": 0},
+    "rightHand": {"x": 0, "y": 0, "z": -8},
+    "rightIndexProximal": {"x": 18},
+    "rightIndexIntermediate": {"x": 24},
+    "rightMiddleProximal": {"x": 18},
+    "rightMiddleIntermediate": {"x": 24}
+  }
+}

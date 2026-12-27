@@ -1,0 +1,54 @@
+{
+  "name": "Hands on hips",
+  "version": "1.0",
+  "description": "",
+  "offsets": {
+    "chest": {
+      "x": -2
+    }
+  },
+  "absolute": {
+    "leftUpperArm": {
+      "x": 82.6,
+      "y": -33.7,
+      "z": -1.9
+    },
+    "leftLowerArm": {
+      "x": 0,
+      "y": -101.4,
+      "z": 0
+    },
+    "rightUpperArm": {
+      "x": 82.6,
+      "y": 33.7,
+      "z": 1.9
+    },
+    "rightLowerArm": {
+      "x": 0,
+      "y": 101.4,
+      "z": 0
+    },
+    "leftHand": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rightHand": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "leftIndexProximal": {
+      "x": 8
+    },
+    "leftMiddleProximal": {
+      "x": 8
+    },
+    "rightIndexProximal": {
+      "x": 8
+    },
+    "rightMiddleProximal": {
+      "x": 8
+    }
+  }
+}

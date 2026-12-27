@@ -1,0 +1,42 @@
+{
+  "name": "Hand on hip (left)",
+  "version": "1.0",
+  "description": "Left hand on the hip, right arm relaxed",
+  "offsets": {
+    "hips": {
+      "z": 3
+    },
+    "chest": {
+      "z": -2
+    }
+  },
+  "absolute": {
+    "leftUpperArm": {
+      "x": 82.6,
+      "y": -33.7,
+      "z": -1.9
+    },
+    "leftLowerArm": {
+      "x": 0,
+      "y": -101.4,
+      "z": 0
+    },
+    "leftHand": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "leftIndexProximal": {
+      "x": 8
+    },
+    "leftMiddleProximal": {
+      "x": 8
+    },
+    "leftRingProximal": {
+      "x": 10
+    },
+    "leftLittleProximal": {
+      "x": 10
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Mid-stride",
+  "version": "1.0",
+  "description": "Walking pose with opposite arm swing",
+  "offsets": {
+    "leftUpperLeg": {
+      "x": -30
+    },
+    "leftLowerLeg": {
+      "x": 10
+    },
+    "rightUpperLeg": {
+      "x": 25
+    },
+    "rightLowerLeg": {
+      "x": 20
+    },
+    "rightUpperArm": {
+      "y": 20
+    },
+    "leftUpperArm": {
+      "y": 20
+    },
+    "hips": {
+      "y": 4
+    },
+    "chest": {
+      "y": -4
+    }
+  },
+  "absolute": {}
+}

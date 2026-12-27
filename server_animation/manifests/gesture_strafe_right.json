@@ -1,0 +1,19 @@
+{
+  "name": "gesture_strafe_right",
+  "version": "1.0",
+  "description": "Strafe right",
+  "AnimationPath": "animations/gesture_strafe_right.fbx",
+  "tags": ["gesture","direction"],
+  "loop": false,
+  "FacialExpressions": {
+    "neutral": 0.8,
+    "relaxed": 0.2
+  },
+  "VokalExpressions": {
+    "aa": 0.0,
+    "ee": 0.0,
+    "ih": 0.0,
+    "oh": 0.0,
+    "ou": 0.0
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "name": "Talk timid",
+  "version": "1.0",
+  "description": "Hands near the waist, shoulders turned, eyes down.",
+  "offsets": {
+    "spine": {
+      "y": 6
+    },
+    "head": {
+      "x": 10,
+      "y": -5,
+      "z": 6
+    }
+  },
+  "absolute": {
+    "leftUpperArm": {
+      "x": 30.6,
+      "y": -52.6,
+      "z": -38.1
+    },
+    "leftLowerArm": {
+      "x": -43.2,
+      "y": -67.1,
+      "z": -40.9
+    },
+    "leftHand": {
+      "x": -15.9,
+      "y": -17.3,
+      "z": -27.7
+    },
+    "leftIndexProximal": {
+      "x": 0,
+      "y": 0,
+      "z": -13.3
+    },
+    "leftIndexIntermediate": {
+      "x": 0,
+      "y": 0,
+      "z": -15.4
+    },
+    "leftIndexDistal": {
+      "x": 0,
+      "y": 0,
+      "z": -11.2
+    },
+    "leftMiddleProximal": {
+      "x": 0,
+      "y": 0,
+      "z": -17.1
+    },
+    "leftMiddleIntermediate": {
+      "x": 0,
+      "y": 0,
+      "z": -19.8
+    },
+    "leftMiddleDistal": {
+      "x": 0,
+      "y": 0,
+      "z": -14.4
+    },
+    "leftRingProximal": {
+      "x": 0,
+      "y": 0,
+      "z": -20.9
+    },
+    "leftRingIntermediate": {
+      "x": 0,
+      "y": 0,
+      "z": -24.2
+    },
+    "leftRingDistal": {
+      "x": 0,
+      "y": 0,
+      "z": -17.6
+    },
+    "leftLittleProximal": {
+      "x": 0,
+      "y": 0,
+      "z": -24.7
+    },
+    "leftLittleIntermediate": {
+      "x": 0,
+      "y": 0,
+      "z": -28.6
+    },
+    "leftLittleDistal": {
+      "x": 0,
+      "y": 0,
+      "z": -20.8
+    },
+    "leftThumbMetacarpal": {
+      "x": 0,
+      "y": 3.3,
+      "z": 0
+    },
+    "leftThumbProximal": {
+      "x": 0,
+      "y": 5.2,
+      "z": 0
+    },
+    "leftThumbDistal": {
+      "x": 0,
+      "y": 6.0,
+      "z": 0
+    },
+    "rightUpperArm": {
+      "x": 30.6,
+      "y": 52.6,
+      "z": 38.1
+    },
+    "rightLowerArm": {
+      "x": -43.2,
+      "y": 67.1,
+      "z": 40.9
+    },
+    "rightHand": {
+      "x": -15.9,
+      "y": 17.3,
+      "z": 27.7
+    },
+    "rightIndexProximal": {
+      "x": 0,
+      "y": 0,
+      "z": 13.3
+    },
+    "rightIndexIntermediate": {
+      "x": 0,
+      "y": 0,
+      "z": 15.4
+    },
+    "rightIndexDistal": {
+      "x": 0,
+      "y": 0,
+      "z": 11.2
+    },
+    "rightMiddleProximal": {
+      "x": 0,
+      "y": 0,
+      "z": 17.1
+    },
+    "rightMiddleIntermediate": {
+      "x": 0,
+      "y": 0,
+      "z": 19.8
+    },
+    "rightMiddleDistal": {
+      "x": 0,
+      "y": 0,
+      "z": 14.4
+    },
+    "rightRingProximal": {
+      "x": 0,
+      "y": 0,
+      "z": 20.9
+    },
+    "rightRingIntermediate": {
+      "x": 0,
+      "y": 0,
+      "z": 24.2
+    },
+    "rightRingDistal": {
+      "x": 0,
+      "y": 0,
+      "z": 17.6
+    },
+    "rightLittleProximal": {
+      "x": 0,
+      "y": 0,
+      "z": 24.7
+    },
+    "rightLittleIntermediate": {
+      "x": 0,
+      "y": 0,
+      "z": 28.6
+    },
+    "rightLittleDistal": {
+      "x": 0,
+      "y": 0,
+      "z": 20.8
+    },
+    "rightThumbMetacarpal": {
+      "x": 0,
+      "y": -3.3,
+      "z": 0
+    },
+    "rightThumbProximal": {
+      "x": 0,
+      "y": -5.2,
+      "z": 0
+    },
+    "rightThumbDistal": {
+      "x": 0,
+      "y": -6.0,
+      "z": 0
+    }
+  },
+  "positions": {}
+}

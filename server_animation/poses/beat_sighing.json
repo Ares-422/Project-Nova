@@ -1,0 +1,20 @@
+{
+  "name": "Beat Sighing",
+  "version": "1.0",
+  "description": "Tired slouch with shoulders dropping",
+  "offsets": {
+    "neck": {"x": 10},
+    "head": {"x": 12, "z": 4},
+    "chest": {"x": 10},
+    "upperChest": {"x": 8},
+    "spine": {"x": 6}
+  },
+  "absolute": {
+    "leftUpperArm": {"x": 18, "y": -8, "z": 8},
+    "leftLowerArm": {"x": 0, "y": -24, "z": 0},
+    "rightUpperArm": {"x": 18, "y": 8, "z": -8},
+    "rightLowerArm": {"x": 0, "y": 24, "z": 0},
+    "leftHand": {"x": 0, "y": 0, "z": 0},
+    "rightHand": {"x": 0, "y": 0, "z": 0}
+  }
+}

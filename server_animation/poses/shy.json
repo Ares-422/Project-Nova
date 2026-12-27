@@ -1,0 +1,34 @@
+{
+  "name": "Shy",
+  "version": "1.0",
+  "description": "",
+  "offsets": {
+    "neck": {
+      "x": 6
+    },
+    "head": {
+      "x": 14,
+      "z": 5
+    },
+    "chest": {
+      "x": 5
+    },
+    "leftUpperArm": {
+      "x": 10,
+      "y": -15,
+      "z": 5
+    },
+    "leftLowerArm": {
+      "y": -70
+    },
+    "rightUpperArm": {
+      "x": 10,
+      "y": 15,
+      "z": -5
+    },
+    "rightLowerArm": {
+      "y": 70
+    }
+  },
+  "absolute": {}
+}

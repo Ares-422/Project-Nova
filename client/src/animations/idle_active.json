@@ -1,0 +1,62 @@
+{
+  "name": "idle_active",
+  "version": "2.0",
+  "description": "More active idle behavior with frequent movements",
+  "author": "VRM Client Team",
+  "global": {
+    "headAcceleration": 0.0025,
+    "headDamping": 0.85,
+    "breathingSpeed": 0.55,
+    "breathingIntensity": 0.12,
+    "microsaccadeChance": 0.6,
+    "microsaccadeAmount": 0.15,
+    "blinkMin": 0.4,
+    "blinkMax": 2.0,
+    "blinkSpeed": 10.0
+  },
+  "states": {
+    "idle": {
+      "lookDuration": 1.5,
+      "lookChangeChance": 0.6,
+      "headRangeX": 0.5,
+      "headRangeY": 1.2,
+      "headRangeZ": 0.35,
+      "eyeRange": 10,
+      "lookAtUserChance": 0.5,
+      "lookAtUserDurationMin": 0.8,
+      "lookAtUserDurationMax": 2.0
+    },
+    "listening": {
+      "nodIntensity": 0.5,
+      "nodCount": 3,
+      "nodCycleDuration": 1.8,
+      "nodActivePortion": 0.5,
+      "sideLookChance": 0.2,
+      "sideLookDurationMin": 0.6,
+      "sideLookDurationMax": 1.8,
+      "sideLookHeadTurn": 0.25,
+      "sideLookEyeRange": 6.0
+    },
+    "thinking": {
+      "lookDuration": 1.2,
+      "lookChangeChance": 0.55,
+      "headRangeX": 0.15,
+      "headRangeY": 0.35,
+      "headRangeZ": 0.15,
+      "eyeRange": 7,
+      "lookUpBias": 0.7,
+      "eyeLeadTime": 0.1
+    },
+    "talking": {
+      "nodIntensity": 0.75,
+      "nodFrequency": 2.2,
+      "nodVariation": 0.8,
+      "nodIntensityVariation": 0.6,
+      "nodFrequencyVariation": 0.7,
+      "nodChangeInterval": 1.0,
+      "tiltChance": 0.35,
+      "tiltIntensity": 0.12,
+      "occasionalTurn": 0.3
+    }
+  }
+}

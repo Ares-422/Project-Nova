@@ -1,0 +1,67 @@
+{
+  "name": "Hands on cheeks",
+  "version": "1.0",
+  "description": "Both hands at the cheeks",
+  "offsets": {
+    "head": {
+      "x": 4,
+      "z": -4
+    }
+  },
+  "absolute": {
+    "leftUpperArm": {
+      "x": -58.4,
+      "y": -22.7,
+      "z": -73.4
+    },
+    "leftLowerArm": {
+      "x": 0,
+      "y": -148.9,
+      "z": 0
+    },
+    "rightUpperArm": {
+      "x": -58.4,
+      "y": 22.7,
+      "z": 73.4
+    },
+    "rightLowerArm": {
+      "x": 0,
+      "y": 148.9,
+      "z": 0
+    },
+    "leftHand": {
+      "x": 0,
+      "y": 0,
+      "z": -10
+    },
+    "rightHand": {
+      "x": 0,
+      "y": 0,
+      "z": 10
+    },
+    "leftIndexProximal": {
+      "x": 16
+    },
+    "leftIndexIntermediate": {
+      "x": 22
+    },
+    "leftMiddleProximal": {
+      "x": 16
+    },
+    "leftMiddleIntermediate": {
+      "x": 22
+    },
+    "rightIndexProximal": {
+      "x": 16
+    },
+    "rightIndexIntermediate": {
+      "x": 22
+    },
+    "rightMiddleProximal": {
+      "x": 16
+    },
+    "rightMiddleIntermediate": {
+      "x": 22
+    }
+  }
+}

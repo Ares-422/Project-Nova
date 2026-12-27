@@ -1,0 +1,18 @@
+{
+  "name": "Look, shock, shy",
+  "loop": false,
+  "steps": [
+    {
+      "clip": "Curious look-around",
+      "transition": 0.3
+    },
+    {
+      "clip": "Shock, then composure",
+      "transition": 0.35
+    },
+    {
+      "clip": "Shy glance away",
+      "transition": 0.4
+    }
+  ]
+}

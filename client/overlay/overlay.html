@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>VRM Overlay</title>
+  
+  <!-- Overlay-specific styling -->
+  <link rel="stylesheet" href="./overlay.css">
+  <!-- Oxanium lokal aus node_modules (no Google Fonts access, works offline) -->
+  <link rel="stylesheet" href="../src/styles/fonts.css">
+  <!-- Scene VFX keyframes (DOM/SVG layer, no Three.js rendering) -->
+  <link rel="stylesheet" href="../src/vfx/scene-vfx.css">
+  
+  <!-- Import map for Three.js and VRM libraries (local node_modules, offline) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../node_modules/three/build/three.module.js",
+        "three/addons/": "../node_modules/three/examples/jsm/",
+        "@pixiv/three-vrm": "../node_modules/@pixiv/three-vrm/lib/three-vrm.module.js",
+        "@pixiv/three-vrm-animation": "../node_modules/@pixiv/three-vrm-animation/lib/three-vrm-animation.module.js",
+        "three.quarks": "../node_modules/three.quarks/dist/three.quarks.esm.js",
+        "quarks.core": "../node_modules/quarks.core/dist/quarks.core.esm.js",
+        "zod": "../node_modules/zod/index.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Container for subtitles (managed by SubtitleManager) -->
+  <div id="subtitle-container"></div>
+  
+  <!-- Mouse status indicator (overlay only) -->
+  <div id="mouse-status">CLICK-THROUGH (F10)</div>
+  
+  <!-- Optional: Version -->
+  <div class="version-badge">VRM Overlay v2.0</div>
+
+  <script type="module">
+    import { VRMApplication } from '../src/app.js';
+    
+    // Initialise the app
+    const app = new VRMApplication();
+    await app.init();
+    
+    // Electron-specific integration for mouse events
+    if (window.electronAPI) {
+      window.electronAPI.onMouseEventsToggled((isIgnored) => {
+        const statusDiv = document.getElementById('mouse-status');
+        if (statusDiv) {
+          statusDiv.textContent = isIgnored ? 'CLICK-THROUGH (F10)' : 'INTERACTIVE (F10)';
+          statusDiv.style.color = isIgnored ? '#0f0' : '#ffaa00';
+          if (isIgnored) {
+            document.body.classList.remove('interactive-mode');
+          } else {
+            document.body.classList.add('interactive-mode');
+          }
+        }
+      });
+    }
+    
+    // For debugging in the Electron context
+    window.vrmApp = app;
+  </script>
+</body>
+</html>

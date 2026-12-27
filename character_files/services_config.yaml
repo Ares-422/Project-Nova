@@ -1,0 +1,62 @@
+# ============================================================
+#  services_config.yaml - Central port/URL registry
+#  Single source of truth for all service ports in the project.
+#
+#  IMPORTANT: Other *_config.yaml files (main_chat.yaml,
+#  vrm_ping_config.yaml, ...) may still explicitly override individual
+#  values (e.g. main_chat.yaml: tts_server_url) - that is a
+#  deliberate exception, not a bug. The DEFAULT, when nothing is set
+#  there, comes from HERE instead of, as before, from hardcoded
+#  literals scattered across the code (drift risk, see architecture analysis).
+#
+#  This file is read both by Python (via config_hub.HUB.get_service_url
+#  / get_service_port) and by the CPMI status check
+#  (services/CPMI/plugins/servers/status.py) - also to have exactly
+#  one source instead of two independently maintained port lists.
+# ============================================================
+
+# Bind addresses: loopback only by default. For LAN access set to "0.0.0.0"
+# AND configure NOVA_API_KEY in the .env (see README, Security section).
+main_chat:
+  host: "127.0.0.1"
+  port: 9000
+
+vrm_server:
+  host: "127.0.0.1"
+  port: 8000
+
+animation_server:
+  host: "127.0.0.1"
+  port: 8002  # was 8001 - collided with VTube Studio's own default API port, see vts_bridge below
+
+# Informational (no own deployment of this project, see vts/config.py):
+# the VTS-VRM bridge lives in vts/ as a separate tool and has its
+# own config.yaml/config.py there. Documented here only so that its default
+# port (8010) and VTube Studio's own default API port (8001) do not
+# accidentally collide with a port up here again.
+# vts_bridge (bridge server, see vts/config.py):      default port 8010
+# VTube Studio API (external, see vts/config.py):     default port 8001
+
+# Ollama has no own bind host here, since we never host it ourselves -
+# only talk to it as a client (see llm_funcs/ai/client.py).
+ollama:
+  url: "http://127.0.0.1:11434"
+
+# Chatterbox Turbo TTS (server_tts/)
+chatterbox:
+  url: "http://127.0.0.1:8004"
+
+# AudioCPP (Fish Audio Drama 3). Only used if you switch the engine: set
+# tts_config.yaml: api_format and main_chat.yaml: tts.server_url.
+audiocpp:
+  url: "http://127.0.0.1:8081"
+
+# GitHub Models Inference API (fallback LLM provider, see
+# llm_funcs/ai/client.py and llm_funcs/config/loader.py). External service,
+# no own host/port.
+github_models:
+  url: "https://models.github.ai/inference"
+
+web_ui:
+  port: 5173        # Vite dev server
+  static_port: 8080 # static web UI (http-server)

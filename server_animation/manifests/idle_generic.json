@@ -1,0 +1,19 @@
+{
+  "name": "idle_generic",
+  "version": "1.0",
+  "description": "Generic idle animation",
+  "AnimationPath": "animations/idle_generic.fbx",
+  "tags": ["idle","calm"],
+  "loop": true,
+  "FacialExpressions": {
+    "relaxed": 0.8,
+    "neutral": 0.2
+  },
+  "VokalExpressions": {
+    "aa": 0.0,
+    "ee": 0.0,
+    "ih": 0.0,
+    "oh": 0.0,
+    "ou": 0.0
+  }
+}

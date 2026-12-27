@@ -1,0 +1,26 @@
+{
+  "name": "Lunge",
+  "version": "1.0",
+  "description": "",
+  "offsets": {
+    "hips": {
+      "x": 4
+    },
+    "spine": {
+      "x": 4
+    },
+    "leftUpperLeg": {
+      "x": -35
+    },
+    "leftLowerLeg": {
+      "x": 35
+    },
+    "rightUpperLeg": {
+      "x": 20
+    },
+    "rightLowerLeg": {
+      "x": 10
+    }
+  },
+  "absolute": {}
+}

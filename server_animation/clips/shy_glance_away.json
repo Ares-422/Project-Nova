@@ -1,0 +1,186 @@
+{
+  "name": "Shy glance away",
+  "version": "1.0",
+  "duration": 4,
+  "loop": false,
+  "blendIn": 0.25,
+  "blendOut": 0.35,
+  "channels": {
+    "emotion.happy": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 0.7,
+        "v": 0.55,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.2,
+        "v": 0.55,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 4,
+        "v": 0.2
+      }
+    ],
+    "eyelid.both": [
+      {
+        "t": 0,
+        "v": 1,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 1,
+        "v": 0.65,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.9,
+        "v": 0.65,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.6,
+        "v": 1
+      }
+    ],
+    "pupil.x": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeOut"
+      },
+      {
+        "t": 0.8,
+        "v": 0.9,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3,
+        "v": 0.9,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.8,
+        "v": 0
+      }
+    ],
+    "pupil.y": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeOut"
+      },
+      {
+        "t": 0.8,
+        "v": -0.6,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3,
+        "v": -0.6,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.8,
+        "v": 0
+      }
+    ],
+    "bone.head.y": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 0.9,
+        "v": -12,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3,
+        "v": -12,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.9,
+        "v": 0
+      }
+    ],
+    "bone.head.x": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 0.9,
+        "v": 7,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3,
+        "v": 7,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.9,
+        "v": 0
+      }
+    ],
+    "bone.head.z": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 0.9,
+        "v": 5,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3,
+        "v": 5,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.9,
+        "v": 0
+      }
+    ],
+    "mouth.ou": [
+      {
+        "t": 1.2,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 1.6,
+        "v": 0.25,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.4,
+        "v": 0.25,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.9,
+        "v": 0
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "name": "head.nod.small",
+      "start": 3,
+      "end": 3.6
+    }
+  ],
+  "vfx": []
+}

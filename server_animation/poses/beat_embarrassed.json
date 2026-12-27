@@ -1,0 +1,18 @@
+{
+  "name": "Beat Embarrassed",
+  "version": "1.0",
+  "description": "Small closed posture with hands held near the cheeks",
+  "offsets": {"head": {"x": 8, "z": -5}, "chest": {"x": 5}},
+  "absolute": {
+    "leftUpperArm": {"x": -45, "y": -18, "z": -68},
+    "leftLowerArm": {"x": 0, "y": -142, "z": 0},
+    "rightUpperArm": {"x": -45, "y": 18, "z": 68},
+    "rightLowerArm": {"x": 0, "y": 142, "z": 0},
+    "leftHand": {"x": 0, "y": 0, "z": -8},
+    "rightHand": {"x": 0, "y": 0, "z": 8},
+    "leftIndexProximal": {"x": 14},
+    "leftMiddleProximal": {"x": 14},
+    "rightIndexProximal": {"x": 14},
+    "rightMiddleProximal": {"x": 14}
+  }
+}

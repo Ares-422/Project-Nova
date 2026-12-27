@@ -1,0 +1,19 @@
+{
+  "name": "gesture_dance",
+  "version": "1.0",
+  "description": "Dancing",
+  "AnimationPath": "animations/gesture_dance.vrma",
+  "tags": ["gesture","dance"],
+  "loop": false,
+  "FacialExpressions": {
+    "happy": 0.8,
+    "surprised": 0.2
+  },
+  "VokalExpressions": {
+    "aa": 0.0,
+    "ee": 0.0,
+    "ih": 0.0,
+    "oh": 0.0,
+    "ou": 0.0
+  }
+}

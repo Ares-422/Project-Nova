@@ -1,0 +1,26 @@
+{
+  "name": "Lean right",
+  "version": "1.0",
+  "description": "",
+  "offsets": {
+    "head": {
+      "z": -6
+    },
+    "chest": {
+      "z": 4
+    },
+    "hips": {
+      "z": -5
+    },
+    "spine": {
+      "z": 6
+    },
+    "leftUpperLeg": {
+      "z": 4
+    },
+    "rightUpperLeg": {
+      "z": 4
+    }
+  },
+  "absolute": {}
+}

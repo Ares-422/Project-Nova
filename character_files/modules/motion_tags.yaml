@@ -1,0 +1,35 @@
+# =============================================================================
+# motion_tags.yaml - Allowed [MOTION:...] tags for the LLM response
+# =============================================================================
+# Each entry under `motions:` has
+#     <name>: "<comment: what happens, and when the LLM should use it>"
+#
+# The name MUST match a block from client/src/core/motionBlocks/constants.js
+# (CATALOG). The comment is copied 1:1 into the system prompt for the
+# LLM - so write it so that a language model understands when
+# the motion fits.
+#
+# How it works (switch / toggle):
+#   [MOTION:eyes.roll]   1st occurrence in the text -> motion is turned ON
+#   [MOTION:eyes.roll]   2nd occurrence             -> motion is turned OFF
+#   (3rd occurrence on again, and so on.)
+# If a motion is still on at the end of the response, the client turns it
+# off automatically as soon as the audio ends.
+#
+# The tag is triggered lip-synchronously: it takes effect at the point in the
+# spoken text where it stands (position in text -> point in time in audio).
+#
+# Adding a new motion: add a line, restart the server. Names that are not
+# listed are discarded by the server and never spoken.
+# =============================================================================
+
+# Hints for the prompt (optional)
+max_active_hint: 2        # How many motions may be on at the same time (prompt hint only)
+max_tags_per_response: 4  # Hard upper limit per response; excess tags are ignored
+
+motions:
+  eyes.roll: "Roll eyes - annoyed, incredulous or ironic. Turn on briefly, then off again shortly after."
+  head.turn.left: "Head turns to the left - looking away, glancing to the side, waving off. To turn back, set the same tag again."
+  head.turn.right: "Head turns to the right - looking away, glancing to the side, waving off. To turn back, set the same tag again."
+  head.tilt.left: "Head tilts to the left - curious, thoughtful, playful or questioning. To straighten up, set the same tag again."
+  head.tilt.right: "Head tilts to the right - curious, thoughtful, playful or questioning. To straighten up, set the same tag again."

@@ -1,0 +1,51 @@
+{
+  "name": "Thinking",
+  "version": "1.0",
+  "description": "",
+  "offsets": {
+    "head": {
+      "x": 8,
+      "y": -8,
+      "z": 7
+    }
+  },
+  "absolute": {
+    "leftUpperArm": {
+      "x": 51.4,
+      "y": -60.1,
+      "z": -13.1
+    },
+    "leftLowerArm": {
+      "x": 0,
+      "y": -113,
+      "z": 0
+    },
+    "rightUpperArm": {
+      "x": -20.6,
+      "y": 48.5,
+      "z": 56.4
+    },
+    "rightLowerArm": {
+      "x": 0,
+      "y": 144.1,
+      "z": 0
+    },
+    "rightHand": {
+      "x": 0,
+      "y": 0,
+      "z": -8
+    },
+    "rightIndexProximal": {
+      "x": 18
+    },
+    "rightIndexIntermediate": {
+      "x": 24
+    },
+    "rightMiddleProximal": {
+      "x": 18
+    },
+    "rightMiddleIntermediate": {
+      "x": 24
+    }
+  }
+}

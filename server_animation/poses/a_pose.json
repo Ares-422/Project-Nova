@@ -1,0 +1,28 @@
+{
+  "name": "A-pose",
+  "version": "1.0",
+  "description": "Arms angled down 45 degrees",
+  "offsets": {},
+  "absolute": {
+    "leftUpperArm": {
+      "x": 0,
+      "y": 0,
+      "z": -45
+    },
+    "leftLowerArm": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rightUpperArm": {
+      "x": 0,
+      "y": 0,
+      "z": 45
+    },
+    "rightLowerArm": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  }
+}

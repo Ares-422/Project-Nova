@@ -1,0 +1,30 @@
+{
+  "name": "Tired / slouched",
+  "version": "1.0",
+  "description": "",
+  "offsets": {
+    "neck": {
+      "x": 10
+    },
+    "head": {
+      "x": 14,
+      "z": -5
+    },
+    "chest": {
+      "x": 10
+    },
+    "upperChest": {
+      "x": 6
+    },
+    "leftUpperArm": {
+      "z": 8
+    },
+    "rightUpperArm": {
+      "z": -8
+    },
+    "spine": {
+      "x": 8
+    }
+  },
+  "absolute": {}
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Proud / chest out",
+  "version": "1.0",
+  "description": "",
+  "offsets": {
+    "neck": {
+      "x": -4
+    },
+    "head": {
+      "x": -10
+    },
+    "chest": {
+      "x": -8
+    },
+    "upperChest": {
+      "x": -6
+    },
+    "leftUpperArm": {
+      "y": 25
+    },
+    "rightUpperArm": {
+      "y": -25
+    }
+  },
+  "absolute": {}
+}

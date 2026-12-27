@@ -1,0 +1,42 @@
+/* src/styles/fonts.css
+ *
+ * Oxanium served locally (package @fontsource/oxanium from node_modules) - no access to
+ * Google Fonts, works fully offline. Paths are relative to THIS
+ * file. Only the Latin characters are loaded (including umlauts).
+ * The font has no weight 900; the browser uses 800 for it.
+ */
+@font-face {
+  font-family: 'Oxanium';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../../node_modules/@fontsource/oxanium/files/oxanium-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Oxanium';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('../../node_modules/@fontsource/oxanium/files/oxanium-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Oxanium';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('../../node_modules/@fontsource/oxanium/files/oxanium-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Oxanium';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('../../node_modules/@fontsource/oxanium/files/oxanium-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Oxanium';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url('../../node_modules/@fontsource/oxanium/files/oxanium-latin-800-normal.woff2') format('woff2');
+}

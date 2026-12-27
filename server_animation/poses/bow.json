@@ -1,0 +1,32 @@
+{
+  "name": "Bow",
+  "version": "1.0",
+  "description": "",
+  "offsets": {
+    "neck": {
+      "x": 6
+    },
+    "head": {
+      "x": 8
+    },
+    "chest": {
+      "x": 15
+    },
+    "upperChest": {
+      "x": 8
+    },
+    "leftUpperArm": {
+      "y": -10
+    },
+    "rightUpperArm": {
+      "y": 10
+    },
+    "hips": {
+      "x": 10
+    },
+    "spine": {
+      "x": 15
+    }
+  },
+  "absolute": {}
+}

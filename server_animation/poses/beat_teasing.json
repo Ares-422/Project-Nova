@@ -1,0 +1,18 @@
+{
+  "name": "Beat Teasing",
+  "version": "1.0",
+  "description": "Playful one-handed hip pose",
+  "offsets": {"hips": {"z": 3}, "chest": {"z": -3}, "head": {"x": -4, "y": -8}},
+  "absolute": {
+    "leftUpperArm": {"x": 82, "y": -34, "z": -2},
+    "leftLowerArm": {"x": 0, "y": -102, "z": 0},
+    "rightUpperArm": {"x": -12, "y": 18, "z": -62},
+    "rightLowerArm": {"x": 0, "y": 48, "z": 0},
+    "leftHand": {"x": 0, "y": 0, "z": 0},
+    "rightHand": {"x": 0, "y": 0, "z": -8},
+    "leftIndexProximal": {"x": 8},
+    "leftMiddleProximal": {"x": 8},
+    "rightIndexProximal": {"x": 8},
+    "rightMiddleProximal": {"x": 8}
+  }
+}

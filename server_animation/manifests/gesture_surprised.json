@@ -1,0 +1,19 @@
+{
+  "name": "gesture_surprised",
+  "version": "1.0",
+  "description": "Surprised gesture",
+  "AnimationPath": "animations/gesture_surprised.vrma",
+  "tags": ["gesture","surprised"],
+  "loop": false,
+  "FacialExpressions": {
+    "surprised": 0.9,
+    "neutral": 0.1
+  },
+  "VokalExpressions": {
+    "aa": 0.0,
+    "ee": 0.0,
+    "ih": 0.0,
+    "oh": 0.0,
+    "ou": 0.0
+  }
+}

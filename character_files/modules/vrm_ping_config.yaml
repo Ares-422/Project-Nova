@@ -1,0 +1,75 @@
+# ============================================================
+#  vrm_ping_config.yaml  -  VRM server and the calls to it
+#  Ports and addresses: ../services_config.yaml
+# ============================================================
+
+
+# ----------------------------------------------------------
+#  SERVER - VRM Talk (Port 8000)
+# ----------------------------------------------------------
+
+# Endpoints are loaded via services_config.yaml / config_hub.HUB
+# unless a specific override is set here.
+endpoint: ""
+
+# Endpoint for the state change (idle/listening/thinking/talking)
+set_state_endpoint: ""
+
+# Request timeout for /talk (seconds)
+timeout: 5
+
+# Path to the audio folder (relative to the project root or absolute)
+audio_dir: "audio"
+
+
+# ----------------------------------------------------------
+#  SERVER - Animation (Port 8002)
+# ----------------------------------------------------------
+
+# Base URL of the animation server; if empty, the central hub value is used.
+animation_server_url: ""
+
+# Timeout for requests to the animation server (seconds)
+animation_server_timeout: 3.0
+
+# Timeout for the health check to the animation server (seconds)
+animation_health_timeout: 1.0
+
+
+# ----------------------------------------------------------
+#  EXPRESSION / EMOTION
+# ----------------------------------------------------------
+
+# Default expression when none is provided by the LLM
+default_expression: "relaxed"
+
+# Default animation delay relative to the audio start (seconds)
+default_animation_delay: 0.0
+
+
+# ----------------------------------------------------------
+#  WebSocket Settings
+# ----------------------------------------------------------
+
+# Timeout for WebSocket heartbeats (seconds)
+ws_heartbeat_timeout: 30.0
+
+# Timeout for inactive clients (seconds)
+client_timeout: 60.0
+
+
+# ----------------------------------------------------------
+#  STANDALONE TEST (python vrm_ping.py)
+# ----------------------------------------------------------
+
+# Path to the test audio file (relative to PROJECT_ROOT or absolute)
+default_audio_path: "setup_files/main_sample.wav"
+
+# Spoken text for the test
+default_audio_text: "Hello from VRM ping. This is a default sample text."
+
+# Duration of the test audio (seconds)
+default_audio_duration: 4
+
+# Test animation (null = no animation test)
+default_animation_name: null

@@ -1,0 +1,26 @@
+{
+  "name": "Cheer (both arms up)",
+  "version": "1.0",
+  "description": "",
+  "offsets": {
+    "head": {
+      "x": -12
+    },
+    "chest": {
+      "x": -6
+    },
+    "leftUpperArm": {
+      "z": 140
+    },
+    "leftLowerArm": {
+      "z": 10
+    },
+    "rightUpperArm": {
+      "z": -140
+    },
+    "rightLowerArm": {
+      "z": -10
+    }
+  },
+  "absolute": {}
+}

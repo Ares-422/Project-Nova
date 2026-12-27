@@ -1,0 +1,33 @@
+{
+  "name": "Shrug",
+  "version": "1.0",
+  "description": "Elbows out, forearms forward, head tilted",
+  "offsets": {
+    "head": {
+      "z": 6,
+      "x": 3
+    }
+  },
+  "absolute": {
+    "leftUpperArm": {
+      "x": 0,
+      "y": -10,
+      "z": -45
+    },
+    "leftLowerArm": {
+      "x": 0,
+      "y": -80,
+      "z": 0
+    },
+    "rightUpperArm": {
+      "x": 0,
+      "y": 10,
+      "z": 45
+    },
+    "rightLowerArm": {
+      "x": 0,
+      "y": 80,
+      "z": 0
+    }
+  }
+}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VRoid Texture Editor</title>
+<style>
+:root{--bg:#f4f1f8;--panel:#fff;--ink:#2a2438;--mut:#7b7391;--acc:#7c5cd6;--line:#e2dcee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17141f;--panel:#221e2e;--ink:#ece8f5;--mut:#9a92b0;--acc:#a58bf5;--line:#352f47}}
+:root[data-theme="dark"]{--bg:#17141f;--panel:#221e2e;--ink:#ece8f5;--mut:#9a92b0;--acc:#a58bf5;--line:#352f47}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:16px;margin:0 auto 0 0}
+button,.btn{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--acc)}button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:disabled{opacity:.4;cursor:default}
+main{flex:1;display:flex;min-height:0}
+#view{flex:1;overflow:auto;padding:16px;display:flex;background:var(--bg)}
+#wrap{margin:auto;position:relative;line-height:0;background:repeating-conic-gradient(#bbb 0 25%,#ddd 0 50%) 0 0/16px 16px;box-shadow:0 2px 14px #0003}
+canvas{display:block}
+#drop{margin:auto;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:16px;padding:60px 40px}
+aside{width:350px;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:6px 14px 20px}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{font-weight:600;cursor:pointer}
+.r{display:grid;grid-template-columns:78px 1fr 36px;gap:6px;align-items:center;margin:5px 0;font-size:13px}
+.r span:last-child{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.f{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+input[type=range]{width:100%;accent-color:var(--acc)}
+select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px}
+.hint{color:var(--mut);font-size:12px}
+.gc{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:8px 0}.gc .f{margin:4px 0}.gc button{padding:3px 8px}
+.cw{display:inline-flex;gap:5px;align-items:center}.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer}
+.hx{width:78px;font:13px ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 6px}
+#pop{position:fixed;display:none;z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 8px 28px #0006}
+#wheel{display:block;margin:auto;cursor:crosshair;touch-action:none}
+@media(max-width:760px){main{flex-direction:column}aside{width:100%;height:50%;border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎨 VRoid Texture Editor</h1>
+  <label class="btn">Open image<input id="file" type="file" accept="image/*" hidden></label>
+  <button id="undo" disabled>↶ Undo</button>
+  <button id="cmp" disabled>Hold original</button>
+  <button id="apply" disabled>Apply</button>
+  <button id="save" class="p" disabled>Save as PNG</button>
+</header>
+<main>
+  <div id="view"><div id="drop">Drop texture here<br><small>or use “Open image” above (clothing, hair, skin …)</small></div></div>
+  <aside id="panel">
+    <details open><summary>1 · Color groups</summary>
+      <p class="hint">The colors of the texture are detected automatically as groups. Change “To” for each group. 👁 shows which pixels belong to the group. Light, shadows and lines are preserved.</p>
+      <div class="r"><span>Count</span><input type="range" id="nK" min="2" max="12" value="6"><span></span></div>
+      <div class="f"><button id="det">Re-detect colors</button><button id="addPk">＋ Color from image</button><button id="rst">Reset all</button></div>
+      <div id="gl"></div>
+    </details>
+    <details open><summary>2 · Gradient (can be enabled per group)</summary>
+      <p class="hint">Groups with “Gradient” checked recolor from their “To” color to the end color. Drag the points (●) in the image.</p>
+      <div class="f"><label>Type <select id="gType"><option value="lin">Linear</option><option value="rad">Radial (start = center)</option></select></label><label><input type="checkbox" id="gShow" checked> Line</label></div>
+      <div class="f"><button data-p="v">↕</button><button data-p="h">↔</button><button data-p="d">⤢</button><button id="gSwap">⇄ Swap</button></div>
+      <div class="f">Start <input type="color" id="g1" value="#ff6fa5"><label><input type="checkbox" id="gBase" checked> = group’s “To”</label></div>
+      <div class="f"><label><input type="checkbox" id="gFA"> Start transparent</label></div>
+      <div class="f">Middle <input type="color" id="g3" value="#ffd36f"><label><input type="checkbox" id="gMidOn"> on</label></div>
+      <div class="r"><span>Middle at</span><input type="range" id="gMid" min="1" max="99" value="50"><span></span></div>
+      <div class="f">End <input type="color" id="g2" value="#6a5cff"><label><input type="checkbox" id="gFB"> transparent</label></div>
+      <div class="r"><span>Opacity</span><input type="range" id="gOp" min="0" max="100" value="0"><span></span></div>
+      <div class="r"><span>Gamma</span><input type="range" id="gGam" min="20" max="400" value="100"><span></span></div>
+    </details>
+    <details><summary>View</summary>
+      <div class="r"><span>Zoom</span><input type="range" id="zoom" min="10" max="400" value="50"><span></span></div>
+      <p class="hint" id="info"></p>
+    </details>
+  </aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+let G={x0:.5,y0:.15,x1:.5,y1:.85},ov=null,drag=null,base=null,W=0,H=0,undo=[],holdOrig=false,raf=0,groups=[],solo=null,pickT=null,cols=[];
+const h2r=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const r2h=(r,g,b)=>'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const cl=x=>x<0?0:x>1?1:x;
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b);let h=0,s=0,l=(M+m)/2;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h/=6}return[h,s,l]}
+function hue2(p,q,t){if(t<0)t+=1;if(t>1)t-=1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p}
+function hsl2rgb(h,s,l){if(!s)return[l*255,l*255,l*255];const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q;return[hue2(p,q,h+1/3)*255,hue2(p,q,h)*255,hue2(p,q,h-1/3)*255]}
+function v(id){const e=$(id);return e.type==='checkbox'?e.checked:e.type==='range'?+e.value:e.value}
+function updLabels(){syncColors();document.querySelectorAll('.r').forEach(r=>{const i=r.querySelector('input');r.lastElementChild.textContent=i.value})}
+
+/* ---------- Groups ---------- */
+const mkGroup=(from,to,tol=30)=>({on:true,from,to:to||from,tol,soft:60,grad:false,cov:0});
+function detect(k){
+  const d=base.data,bins=new Map();let tot=0;
+  for(let i=0;i<d.length;i+=16){if(d[i+3]<128)continue;const key=(d[i]>>4)<<8|(d[i+1]>>4)<<4|(d[i+2]>>4);let e=bins.get(key);if(!e)bins.set(key,e=[0,0,0,0]);e[0]++;e[1]+=d[i];e[2]+=d[i+1];e[3]+=d[i+2];tot++}
+  const arr=[...bins.values()].map(e=>({n:e[0],c:[e[1]/e[0],e[2]/e[0],e[3]/e[0]]}));arr.forEach(e=>e.sc=e.n*(1+10*(Math.max(...e.c)-Math.min(...e.c))/Math.max(1,Math.max(...e.c))));arr.sort((a,b)=>b.sc-a.sc);
+  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])/1.732;
+  let ch=[];for(const e of arr){if(ch.length>=k)break;if(e.n>=3&&ch.every(c=>dist(c,e.c)>30))ch.push(e.c.slice())}
+  let cov=[];
+  for(let it=0;it<3;it++){const sum=ch.map(()=>[0,0,0,0]);
+    for(const e of arr){let b=0,bd=1e9;ch.forEach((c,j)=>{const x=dist(c,e.c);if(x<bd){bd=x;b=j}});const S=sum[b];S[0]+=e.n;S[1]+=e.c[0]*e.n;S[2]+=e.c[1]*e.n;S[3]+=e.c[2]*e.n}
+    ch=ch.map((c,j)=>sum[j][0]?[sum[j][1]/sum[j][0],sum[j][2]/sum[j][0],sum[j][3]/sum[j][0]]:c);cov=sum.map(S=>S[0]/tot)}
+  groups=ch.map((c,j)=>{const dn=Math.min(...ch.filter((_,q)=>q!==j).map(o=>dist(c,o)),90),g=mkGroup(r2h(...c),null,Math.max(10,Math.min(60,dn*.65)));g.cov=cov[j];return g}).sort((a,b)=>b.cov-a.cov);
+  solo=null;rebuild();render();
+}
+function rebuild(){$('gl').innerHTML='';cols=cols.filter(c=>c[0].isConnected);groups.forEach((g,i)=>$('gl').appendChild(card(g,i)));updLabels()}
+function card(g,idx){
+  const c=document.createElement('div');c.className='gc';
+  c.innerHTML=`<div class="f"><label><input type="checkbox" class="on"> <b>Group ${idx+1}</b></label><span class="hint">${g.cov?(g.cov*100).toFixed(1)+' %':''}</span><span style="flex:1"></span><button class="eye" title="Show selection of this group">👁</button><button class="del" title="Delete group">✕</button></div>
+  <div class="f"><input type="color" class="cf"><button class="pk" title="Pick the “From” color from the image">💧</button>→<input type="color" class="ct"></div>
+  <div class="r"><span>Tolerance</span><input type="range" class="tol" min="1" max="150"><span></span></div>
+  <div class="r"><span>Softness</span><input type="range" class="sof" min="0" max="100"><span></span></div>
+  <div class="f"><label><input type="checkbox" class="gr"> Gradient</label></div>`;
+  const q=s=>c.querySelector(s);
+  q('.cf').value=g.from;q('.ct').value=g.to;q('.on').checked=g.on;q('.tol').value=g.tol;q('.sof').value=g.soft;q('.gr').checked=g.grad;
+  q('.cf').addEventListener('input',e=>{g.from=e.target.value;render()});q('.ct').addEventListener('input',e=>{g.to=e.target.value;render()});
+  q('.on').oninput=e=>{g.on=e.target.checked;render()};q('.tol').oninput=e=>{g.tol=+e.target.value;render()};q('.sof').oninput=e=>{g.soft=+e.target.value;render()};
+  q('.gr').oninput=e=>{g.grad=e.target.checked;if(g.grad&&!v('gOp')){$('gOp').value=70}render()};
+  q('.eye').onclick=()=>{solo=solo===g?null:g;render()};
+  q('.del').onclick=()=>{groups.splice(groups.indexOf(g),1);if(solo===g)solo=null;rebuild();render()};
+  q('.pk').onclick=()=>startPick(hex=>setCol(q('.cf'),hex));
+  enhance(q('.cf'));enhance(q('.ct'));return c;
+}
+function startPick(cb){pickT=cb;cv.style.cursor='crosshair'}
+document.addEventListener('click',e=>{if(!pickT||e.target!==cv||!base)return;const r=cv.getBoundingClientRect(),x=Math.min(W-1,Math.floor((e.clientX-r.left)/r.width*W)),y=Math.min(H-1,Math.floor((e.clientY-r.top)/r.height*H)),i=(y*W+x)*4,f=pickT;pickT=null;cv.style.cursor='';f(r2h(base.data[i],base.data[i+1],base.data[i+2]))},true);
+$('det').onclick=()=>base&&detect(v('nK'));
+$('addPk').onclick=()=>base&&startPick(hex=>{groups.push(mkGroup(hex));rebuild();render()});
+$('rst').onclick=()=>{groups.forEach(g=>{g.to=g.from;g.grad=false});rebuild();render()};
+
+/* ---------- Loading / View ---------- */
+function load(img){
+  W=img.naturalWidth;H=img.naturalHeight;cv.width=W;cv.height=H;
+  cx.clearRect(0,0,W,H);cx.drawImage(img,0,0);base=cx.getImageData(0,0,W,H);undo=[];
+  const w=$('wrap')||Object.assign(document.createElement('div'),{id:'wrap'});
+  w.innerHTML='';w.appendChild(cv);$('view').innerHTML='';$('view').appendChild(w);ov=null;mkOv();
+  ['apply','save','cmp'].forEach(i=>$(i).disabled=false);$('undo').disabled=true;
+  const fit=Math.min(100,Math.floor(Math.min(innerWidth-400,innerHeight-120)/W*100));
+  $('zoom').value=Math.max(10,fit);zoomTo();$('gOp').value=0;
+  $('info').textContent=W+' × '+H+' px';detect(v('nK'));
+}
+function zoomTo(){const z=v('zoom')/100;cv.style.width=W*z+'px';cv.style.height=H*z+'px';posOv()}
+const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+function mkOv(){
+  ov=mk('svg',{});ov.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none';
+  ov.ring=mk('circle',{fill:'none',stroke:'#fff','stroke-dasharray':'6 4','stroke-width':2});
+  ov.l0=mk('line',{stroke:'#000','stroke-width':4,opacity:.45});ov.l1=mk('line',{stroke:'#fff','stroke-width':2});
+  ov.h=[0,1].map(i=>{const c=mk('circle',{r:9,'stroke-width':3,stroke:'#fff'});c.style.cssText='pointer-events:auto;cursor:grab;touch-action:none;filter:drop-shadow(0 0 2px #000)';
+    c.addEventListener('pointerdown',e=>{drag=i;c.setPointerCapture(e.pointerId);e.preventDefault()});return c});
+  ov.append(ov.ring,ov.l0,ov.l1,...ov.h);$('wrap').appendChild(ov);posOv();
+}
+function posOv(){
+  if(!ov)return;const w=cv.clientWidth,h=cv.clientHeight;
+  ov.style.display=v('gShow')&&!solo?'':'none';
+  const x0=G.x0*w,y0=G.y0*h,x1=G.x1*w,y1=G.y1*h;
+  [ov.l0,ov.l1].forEach(l=>{l.setAttribute('x1',x0);l.setAttribute('y1',y0);l.setAttribute('x2',x1);l.setAttribute('y2',y1)});
+  ov.h[0].setAttribute('cx',x0);ov.h[0].setAttribute('cy',y0);ov.h[1].setAttribute('cx',x1);ov.h[1].setAttribute('cy',y1);
+  const gg=groups.find(g=>g.grad);ov.h[0].setAttribute('fill',v('gBase')&&gg?gg.to:v('g1'));ov.h[1].setAttribute('fill',v('g2'));
+  const rad=v('gType')==='rad';ov.ring.style.display=rad?'':'none';ov.ring.setAttribute('cx',x0);ov.ring.setAttribute('cy',y0);ov.ring.setAttribute('r',Math.hypot(x1-x0,y1-y0));
+}
+addEventListener('pointermove',e=>{if(drag===null||!ov)return;const r=cv.getBoundingClientRect();
+  const x=Math.max(-.25,Math.min(1.25,(e.clientX-r.left)/r.width)),y=Math.max(-.25,Math.min(1.25,(e.clientY-r.top)/r.height));
+  if(drag===0){G.x0=x;G.y0=y}else{G.x1=x;G.y1=y}posOv();render()});
+addEventListener('pointerup',()=>drag=null);
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=b.dataset.p;G=p==='v'?{x0:.5,y0:.1,x1:.5,y1:.9}:p==='h'?{x0:.1,y0:.5,x1:.9,y1:.5}:{x0:.1,y0:.1,x1:.9,y1:.9};posOv();render()});
+$('gSwap').onclick=()=>{const a=$('g1').value;$('g1').value=$('g2').value;$('g2').value=a;[G.x0,G.x1]=[G.x1,G.x0];[G.y0,G.y1]=[G.y1,G.y0];posOv();render()};
+
+/* ---------- Rendering ---------- */
+function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(doRender)}
+function buildT(g,gradOn){
+  const b=h2r(g.to);if(!(gradOn&&g.grad))return[rgb2hsl(b[0],b[1],b[2])];
+  const gop=v('gOp')/100,gg=100/v('gGam'),st=v('gBase')?g.to:v('g1');
+  const N=v('gMidOn')?[[0,st,v('gFA')],[v('gMid')/100,v('g3'),0],[1,v('g2'),v('gFB')]]:[[0,st,v('gFA')],[1,v('g2'),v('gFB')]],T=[];
+  for(let a=0;a<256;a++){const t=a/255;let c=0;while(c<N.length-2&&t>N[c+1][0])c++;const A=N[c],B=N[c+1];
+    const u=Math.pow(cl((t-A[0])/(B[0]-A[0])),gg),ca=h2r(A[1]),cb=h2r(B[1]),al=(A[2]?0:1)*(1-u)+(B[2]?0:1)*u,k=gop*al;
+    const m=b.map((x,i)=>x*(1-k)+(ca[i]+(cb[i]-ca[i])*u)*k);T.push(rgb2hsl(m[0],m[1],m[2]))}
+  return T;
+}
+function doRender(){
+  if(!base)return;updLabels();posOv();
+  document.querySelectorAll('.gc').forEach((el,i)=>el.querySelector('.eye').classList.toggle('p',groups[i]===solo));
+  if(holdOrig){cx.putImageData(base,0,0);return}
+  const out=cx.createImageData(W,H),s=base.data,o=out.data,n=W*H,gradOn=v('gOp')>0;
+  const ax=G.x0*W,ay=G.y0*H,dx=G.x1*W-ax,dy=G.y1*H-ay,L2=dx*dx+dy*dy||1,Rr=Math.sqrt(L2),rad=v('gType')==='rad';
+  const act=groups.filter(g=>g.on).map(g=>{const[sr,sg,sb]=h2r(g.from),[sh,ss,sl]=rgb2hsl(sr,sg,sb),gr=gradOn&&g.grad;
+    return{g,sr,sg,sb,sh,ss,sl,gr,idn:g.from===g.to&&!gr,tol:g.tol,edge:g.tol*(1-g.soft/100*.9),T:buildT(g,gradOn),f:cl(1-ss/.12)}});
+  const K=act.length,ws=new Float32Array(K),sk=solo?act.findIndex(A=>A.g===solo):-1;
+  for(let i=0,p=0;i<n;i+=1,p+=4){
+    const r=s[p],g=s[p+1],b=s[p+2],al=s[p+3];let R=r,G2=g,B=b;
+    if(al){
+      let tot=0;
+      for(let k=0;k<K;k++){const A=act[k],dr=r-A.sr,dg=g-A.sg,db=b-A.sb,d=Math.sqrt((dr*dr+dg*dg+db*db)/3);
+        const w=d>=A.tol?0:d<=A.edge?1:1-(d-A.edge)/(A.tol-A.edge||1);ws[k]=w;tot+=w}
+      if(solo){const m=sk>=0?ws[sk]*255:0;o[p]=o[p+1]=o[p+2]=m;o[p+3]=255;continue}
+      if(tot>0){const nm=tot>1?1/tot:1;let hh=-1,sa=0,l=0,ti=-1;
+        for(let k=0;k<K;k++){const A=act[k],w=ws[k]*nm;if(w<=0||A.idn)continue;
+          if(hh<0)[hh,sa,l]=rgb2hsl(r,g,b);
+          if(A.gr&&ti<0){const x=i%W,y=(i/W)|0,tt=rad?Math.hypot(x-ax,y-ay)/Rr:((x-ax)*dx+(y-ay)*dy)/L2;ti=Math.round(cl(tt)*255)}
+          const T=A.T[A.gr?ti:0],th=T[0],ts=T[1],tl=T[2];
+          const h2=A.ss<.1?th:(hh+th-A.sh+2)%1,s2=cl(A.f*ts+(1-A.f)*sa*Math.min(6,ts/Math.max(A.ss,.03)));
+          const l2=l<=A.sl?tl*(l/Math.max(A.sl,.001)):tl+(1-tl)*((l-A.sl)/Math.max(1-A.sl,.001));
+          const c=hsl2rgb(h2,s2,cl(l2));R+=w*(c[0]-r);G2+=w*(c[1]-g);B+=w*(c[2]-b)}
+      }
+    } else if(solo){o[p+3]=255;o[p]=o[p+1]=o[p+2]=0;continue}
+    o[p]=R;o[p+1]=G2;o[p+2]=B;o[p+3]=al;
+  }
+  cx.putImageData(out,0,0);
+}
+['gType','gOp','gGam','gShow','g1','g2','g3','gMid','gMidOn','gFA','gFB','gBase','zoom'].forEach(i=>$(i).addEventListener('input',()=>{i==='zoom'?zoomTo():render()}));
+$('apply').onclick=()=>{
+  const s=solo;solo=null;doRender();undo.push(base);base=cx.getImageData(0,0,W,H);$('undo').disabled=false;
+  groups.forEach(g=>{g.from=g.to;g.grad=false});$('gOp').value=0;rebuild();render()};
+$('undo').onclick=()=>{if(undo.length){base=undo.pop();$('undo').disabled=!undo.length;detect(v('nK'))}};
+const hold=on=>()=>{holdOrig=on;doRender()};
+$('cmp').addEventListener('pointerdown',hold(true));['pointerup','pointerleave'].forEach(e=>$('cmp').addEventListener(e,hold(false)));
+function openFile(f){if(!f)return;const img=new Image();img.onload=()=>load(img);img.src=URL.createObjectURL(f)}
+$('file').onchange=e=>openFile(e.target.files[0]);
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();openFile(e.dataTransfer.files[0])});
+$('save').onclick=async()=>{
+  solo=null;holdOrig=false;doRender();
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  try{const d=await claude.use('downloads');if(!d){alert('Saving is not available here.');return}
+    await d.save({filename:'textur_bearbeitet.png',data:blob})}
+  catch(e){if(e&&e.code!=='declined')alert('Saving failed: '+(e.message||e))}};
+
+/* ---------- Color picker (ring + square, hex) ---------- */
+const pop=document.createElement('div');pop.id='pop';pop.style.width='244px';
+pop.innerHTML='<div class="f" style="margin:0 0 10px;flex-wrap:nowrap"><span id="pv" class="sw" style="cursor:default;flex:none"></span><button type="button" id="pe" class="sw" title="Pick color from image" style="flex:none">💧</button><input id="ph" class="hx" style="flex:1;width:0;min-width:0" maxlength="7" spellcheck="false"></div><canvas id="wheel" width="220" height="220"></canvas><div class="f" id="pal" style="margin:10px 0 0"></div>';
+document.body.appendChild(pop);
+let cur=null,hv=[0,0,1],wm=null;const pal=[];
+const CS=220,C0=CS/2-.5,RO=105,RI=84,SQ=118,SX=CS/2-SQ/2;
+function hsv2rgb(h,s,v){const f=(n,k=(n+h*6)%6)=>v-v*s*Math.max(0,Math.min(k,4-k,1));return[f(5),f(3),f(1)].map(x=>x*255)}
+function rgb2hsv(r,g,b){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;let h=0;if(d){h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;h/=6}return[h,M?d/M:0,M]}
+function drawWheel(){
+  const c=$('wheel'),x=c.getContext('2d'),id=x.createImageData(CS,CS),d=id.data,[h,sa,vv]=hv;
+  for(let y=0;y<CS;y++)for(let px=0;px<CS;px++){const k=(y*CS+px)*4;let R=0,G=0,B=0,a=0;
+    if(px>=SX&&px<SX+SQ&&y>=SX&&y<SX+SQ){[R,G,B]=hsv2rgb(h,(px-SX)/SQ,1-(y-SX)/SQ);a=255}
+    else{const dx=px-C0,dy=y-C0,r=Math.hypot(dx,dy);if(r<=RO&&r>=RI){[R,G,B]=hsv2rgb((Math.atan2(dy,dx)/(2*Math.PI)+1)%1,1,1);a=(r>RO-1||r<RI+1)?200:255}}
+    d[k]=R;d[k+1]=G;d[k+2]=B;d[k+3]=a}
+  x.putImageData(id,0,0);
+  const m=(mx,my)=>{x.lineWidth=3;x.strokeStyle='#000';x.beginPath();x.arc(mx,my,8,0,7);x.stroke();x.lineWidth=2;x.strokeStyle='#fff';x.beginPath();x.arc(mx,my,8,0,7);x.stroke()};
+  const an=h*2*Math.PI,rm=(RO+RI)/2;m(C0+Math.cos(an)*rm,C0+Math.sin(an)*rm);m(SX+sa*SQ,SX+(1-vv)*SQ);
+}
+function setCol(inp,hex){inp.value=hex;inp.dispatchEvent(new Event('input',{bubbles:true}))}
+function applyHV(){if(!cur)return;setCol(cur,r2h(...hsv2rgb(...hv)));drawWheel()}
+function wpt(e){const r=$('wheel').getBoundingClientRect(),sc=CS/r.width;return[(e.clientX-r.left)*sc,(e.clientY-r.top)*sc]}
+function wheelMove(e){const[px,py]=wpt(e);
+  if(wm==='sq'){hv[1]=cl((px-SX)/SQ);hv[2]=1-cl((py-SX)/SQ)}else hv[0]=(Math.atan2(py-C0,px-C0)/(2*Math.PI)+1)%1;applyHV()}
+$('wheel').addEventListener('pointerdown',e=>{const[px,py]=wpt(e);
+  if(px>=SX-6&&px<=SX+SQ+6&&py>=SX-6&&py<=SX+SQ+6)wm='sq';else if(Math.hypot(px-C0,py-C0)>=RI-8)wm='ring';else return;
+  $('wheel').setPointerCapture(e.pointerId);wheelMove(e)});
+$('wheel').addEventListener('pointermove',e=>{if(wm)wheelMove(e)});['pointerup','pointercancel'].forEach(t=>$('wheel').addEventListener(t,()=>wm=null));
+function syncPop(){if(!cur)return;$('pv').style.background=cur.value;if(document.activeElement!==$('ph'))$('ph').value=cur.value.toUpperCase()}
+function setFromHex(t){t=t.trim().replace(/^#?/,'#');if(!/^#[0-9a-f]{6}$/i.test(t)||!cur)return;setCol(cur,t.toLowerCase());hv=rgb2hsv(...h2r(cur.value));drawWheel()}
+$('ph').addEventListener('input',e=>setFromHex(e.target.value));$('ph').addEventListener('blur',syncPop);
+function renderPal(){const p=$('pal');p.innerHTML='';
+  const add=document.createElement('button');add.type='button';add.textContent='+';add.className='sw';add.title='Save color';add.style.cssText='width:26px;height:26px;background:none;color:var(--ink)';
+  add.onclick=()=>{if(cur&&!pal.includes(cur.value)){pal.unshift(cur.value);pal.length=Math.min(pal.length,9);renderPal()}};p.appendChild(add);
+  pal.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='sw';b.style.cssText='width:26px;height:26px;background:'+c;b.title=c.toUpperCase();b.onclick=()=>setFromHex(c);p.appendChild(b)})}
+$('pe').onclick=()=>{const inp=cur;pop.style.display='none';startPick(hex=>setCol(inp,hex))};
+function openPop(inp,btn){
+  cur=inp;hv=rgb2hsv(...h2r(inp.value));pop.style.display='block';drawWheel();renderPal();syncPop();
+  const b=btn.getBoundingClientRect(),ph=pop.offsetHeight;
+  pop.style.left=Math.max(8,Math.min(innerWidth-252,b.left-100))+'px';pop.style.top=Math.max(8,Math.min(innerHeight-ph-8,b.bottom+6))+'px';
+}
+document.addEventListener('pointerdown',e=>{if(!pop.contains(e.target)&&!e.target.classList.contains('sw'))pop.style.display='none'});
+function enhance(inp){
+  const w=document.createElement('span');w.className='cw';
+  const sw=document.createElement('button');sw.className='sw';sw.type='button';sw.title='Open color wheel';
+  const hx=document.createElement('input');hx.className='hx';hx.maxLength=7;hx.spellcheck=false;hx.placeholder='#RRGGBB';
+  sw.onclick=()=>openPop(inp,sw);
+  hx.addEventListener('input',()=>{const t=hx.value.trim().replace(/^#?/,'#');if(/^#[0-9a-f]{6}$/i.test(t)){setCol(inp,t.toLowerCase());if(cur===inp&&pop.style.display==='block'){hv=rgb2hsv(...h2r(inp.value));drawWheel()}}});
+  hx.addEventListener('blur',syncColors);
+  w.append(sw,hx);inp.style.display='none';inp.after(w);cols.push([inp,sw,hx]);syncColors();
+}
+function syncColors(){syncPop();cols.forEach(([i,sw,hx])=>{sw.style.background=i.value;if(document.activeElement!==hx)hx.value=i.value.toUpperCase()})}
+document.querySelectorAll('input[type=color]').forEach(enhance);
+updLabels();
+</script>
+</body>
+</html>

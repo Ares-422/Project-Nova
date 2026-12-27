@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Nova</title>
+  <link rel="stylesheet" href="./src/styles/app.css">
+  <!-- Scene-VFX-Keyframes (DOM/SVG-Layer, kein Three.js-Rendering) -->
+  <link rel="stylesheet" href="./src/vfx/scene-vfx.css">
+  
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/",
+        "@pixiv/three-vrm": "./node_modules/@pixiv/three-vrm/lib/three-vrm.module.js",
+        "@pixiv/three-vrm-animation": "./node_modules/@pixiv/three-vrm-animation/lib/three-vrm-animation.module.js",
+        "three.quarks": "./node_modules/three.quarks/dist/three.quarks.esm.js",
+        "quarks.core": "./node_modules/quarks.core/dist/quarks.core.esm.js",
+        "zod": "./node_modules/zod/index.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="subtitle-container"></div>
+  <div id="loading-overlay">
+    <div class="loading-title">Nova</div>
+    <div class="loading-progress" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="loading-track"><div class="loading-bar" data-loading-bar></div></div>
+      <div class="loading-meta"><span data-loading-label>Starting…</span><span data-loading-percent>0 %</span></div>
+    </div>
+    <div class="loading-error" data-loading-error hidden>
+      <h2 data-error-title></h2>
+      <pre data-error-detail></pre>
+    </div>
+  </div>
+  
+  <script type="module">
+    import { VRMApplication } from './src/app.js';
+    
+    let app = null;
+    
+    // Remove loading overlay when app is ready
+    window.addEventListener('DOMContentLoaded', async () => {
+      app = new VRMApplication();
+      await app.init();
+      
+      const loadingOverlay = document.getElementById('loading-overlay');
+      if (loadingOverlay) {
+        loadingOverlay.style.opacity = '0';
+        setTimeout(() => {
+          loadingOverlay.remove();
+        }, 500);
+      }
+      
+      window.vrmApp = app; // For debugging
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if (app) app.shutdown();
+    });
+  </script>
+</body>
+</html>

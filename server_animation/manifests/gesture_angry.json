@@ -1,0 +1,19 @@
+{
+  "name": "gesture_angry",
+  "version": "1.0",
+  "description": "Angry gesture",
+  "AnimationPath": "animations/gesture_angry.vrma",
+  "tags": ["gesture","angry"],
+  "loop": false,
+  "FacialExpressions": {
+    "angry": 0.9,
+    "neutral": 0.1
+  },
+  "VokalExpressions": {
+    "aa": 0.0,
+    "ee": 0.0,
+    "ih": 0.0,
+    "oh": 0.0,
+    "ou": 0.0
+  }
+}

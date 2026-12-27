@@ -1,0 +1,177 @@
+{
+  "name": "Shock, then composure",
+  "version": "1.0",
+  "duration": 3.6,
+  "loop": false,
+  "blendIn": 0.25,
+  "blendOut": 0.35,
+  "channels": {
+    "eyelid.both": [
+      {
+        "t": 0,
+        "v": 1
+      },
+      {
+        "t": 0.12,
+        "v": 1
+      },
+      {
+        "t": 2.34,
+        "v": 1,
+        "ease": "easeIn"
+      },
+      {
+        "t": 2.4,
+        "v": 0,
+        "ease": "hold"
+      },
+      {
+        "t": 2.44,
+        "v": 0,
+        "ease": "easeOut"
+      },
+      {
+        "t": 2.53,
+        "v": 1
+      }
+    ],
+    "emotion.surprised": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "overshoot"
+      },
+      {
+        "t": 0.18,
+        "v": 0.85,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 1.5,
+        "v": 0.85,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.3,
+        "v": 0.1,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.6,
+        "v": 0
+      }
+    ],
+    "mouth.oh": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "overshoot"
+      },
+      {
+        "t": 0.2,
+        "v": 0.7,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 1.4,
+        "v": 0.7,
+        "ease": "easeOut"
+      },
+      {
+        "t": 1.9,
+        "v": 0
+      }
+    ],
+    "bone.head.x": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "overshoot"
+      },
+      {
+        "t": 0.2,
+        "v": -9,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 1.6,
+        "v": -9,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.6,
+        "v": 3,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.6,
+        "v": 0
+      }
+    ],
+    "bone.chest.x": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "overshoot"
+      },
+      {
+        "t": 0.2,
+        "v": -4,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 1.6,
+        "v": -4,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3,
+        "v": 0
+      }
+    ],
+    "pupil.y": [
+      {
+        "t": 0,
+        "v": 0
+      },
+      {
+        "t": 0.2,
+        "v": 0.2
+      },
+      {
+        "t": 2,
+        "v": 0.2,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3,
+        "v": 0
+      }
+    ],
+    "emotion.relaxed": [
+      {
+        "t": 1.8,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.8,
+        "v": 0.5,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.6,
+        "v": 0.3
+      }
+    ]
+  },
+  "blocks": [],
+  "vfx": [
+    {
+      "kind": "scene",
+      "id": "focus_lines",
+      "time": 0.15,
+      "stopAt": 1.3
+    }
+  ]
+}

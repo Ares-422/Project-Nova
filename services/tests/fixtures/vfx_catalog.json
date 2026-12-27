@@ -1,0 +1,1043 @@
+{
+ "avatar": [
+  {
+   "id": "ahoge_curl",
+   "label": "ahoge curl",
+   "description": ""
+  },
+  {
+   "id": "angry",
+   "label": "angry",
+   "description": ""
+  },
+  {
+   "id": "annoyed_scribble",
+   "label": "annoyed scribble",
+   "description": ""
+  },
+  {
+   "id": "awkward-ellipsis",
+   "label": "awkward ellipsis",
+   "description": ""
+  },
+  {
+   "id": "blank-dot-eyes",
+   "label": "blank dot eyes",
+   "description": ""
+  },
+  {
+   "id": "bleh_lettering_head",
+   "label": "bleh lettering head",
+   "description": ""
+  },
+  {
+   "id": "blush",
+   "label": "blush",
+   "description": ""
+  },
+  {
+   "id": "blush_band",
+   "label": "blush band",
+   "description": ""
+  },
+  {
+   "id": "blush_deep",
+   "label": "blush deep",
+   "description": ""
+  },
+  {
+   "id": "broken-heart",
+   "label": "broken heart",
+   "description": ""
+  },
+  {
+   "id": "burning-resolve-eyes",
+   "label": "burning resolve eyes",
+   "description": ""
+  },
+  {
+   "id": "calculating-glasses",
+   "label": "calculating glasses",
+   "description": ""
+  },
+  {
+   "id": "cheer_sparkles_head",
+   "label": "cheer sparkles head",
+   "description": ""
+  },
+  {
+   "id": "craving_drool",
+   "label": "craving drool",
+   "description": ""
+  },
+  {
+   "id": "cupid_arrow_stuck",
+   "label": "cupid arrow stuck",
+   "description": ""
+  },
+  {
+   "id": "delicious_sparkle",
+   "label": "delicious sparkle",
+   "description": ""
+  },
+  {
+   "id": "despair_shade",
+   "label": "despair shade",
+   "description": ""
+  },
+  {
+   "id": "dizzy_birds",
+   "label": "dizzy birds",
+   "description": ""
+  },
+  {
+   "id": "doki_doki",
+   "label": "doki doki",
+   "description": ""
+  },
+  {
+   "id": "drumroll_ticks",
+   "label": "drumroll ticks",
+   "description": ""
+  },
+  {
+   "id": "emote",
+   "label": "emote",
+   "description": ""
+  },
+  {
+   "id": "emphasis_lines_peek",
+   "label": "emphasis lines peek",
+   "description": ""
+  },
+  {
+   "id": "eye",
+   "label": "eye",
+   "description": ""
+  },
+  {
+   "id": "eye_0",
+   "label": "eye 0",
+   "description": ""
+  },
+  {
+   "id": "eye_confused_swirl",
+   "label": "eye confused swirl",
+   "description": ""
+  },
+  {
+   "id": "eye_o",
+   "label": "eye o",
+   "description": ""
+  },
+  {
+   "id": "eye_vv",
+   "label": "eye vv",
+   "description": ""
+  },
+  {
+   "id": "face_red",
+   "label": "face red",
+   "description": ""
+  },
+  {
+   "id": "finger_gun_spark",
+   "label": "finger gun spark",
+   "description": ""
+  },
+  {
+   "id": "gloomy_cloud",
+   "label": "gloomy cloud",
+   "description": ""
+  },
+  {
+   "id": "gloom_lines",
+   "label": "gloom lines",
+   "description": ""
+  },
+  {
+   "id": "glowstick",
+   "label": "glowstick",
+   "description": ""
+  },
+  {
+   "id": "gray-silhouette",
+   "label": "gray silhouette",
+   "description": ""
+  },
+  {
+   "id": "guilt_arrow",
+   "label": "guilt arrow",
+   "description": ""
+  },
+  {
+   "id": "happy_flowers",
+   "label": "happy flowers",
+   "description": ""
+  },
+  {
+   "id": "hearts_burst",
+   "label": "hearts burst",
+   "description": ""
+  },
+  {
+   "id": "heart_eyes",
+   "label": "heart eyes",
+   "description": ""
+  },
+  {
+   "id": "heart_pop",
+   "label": "heart pop",
+   "description": ""
+  },
+  {
+   "id": "heh_lettering",
+   "label": "heh lettering",
+   "description": ""
+  },
+  {
+   "id": "hitodama_flames",
+   "label": "hitodama flames",
+   "description": ""
+  },
+  {
+   "id": "idea_bulb",
+   "label": "idea bulb",
+   "description": ""
+  },
+  {
+   "id": "idea_bulb_fingertip",
+   "label": "idea bulb fingertip",
+   "description": ""
+  },
+  {
+   "id": "impact_burst",
+   "label": "impact burst",
+   "description": ""
+  },
+  {
+   "id": "interrobang",
+   "label": "interrobang",
+   "description": ""
+  },
+  {
+   "id": "kirakira_cluster",
+   "label": "kirakira cluster",
+   "description": ""
+  },
+  {
+   "id": "kira_star",
+   "label": "kira star",
+   "description": ""
+  },
+  {
+   "id": "kiss_mark",
+   "label": "kiss mark",
+   "description": ""
+  },
+  {
+   "id": "knockout-x-eyes",
+   "label": "knockout x eyes",
+   "description": ""
+  },
+  {
+   "id": "laugh_marks",
+   "label": "laugh marks",
+   "description": ""
+  },
+  {
+   "id": "little-devil-horns",
+   "label": "little devil horns",
+   "description": ""
+  },
+  {
+   "id": "love_letter",
+   "label": "love letter",
+   "description": ""
+  },
+  {
+   "id": "magnifier",
+   "label": "magnifier",
+   "description": ""
+  },
+  {
+   "id": "menace_aura",
+   "label": "menace aura",
+   "description": ""
+  },
+  {
+   "id": "mended-heart",
+   "label": "mended heart",
+   "description": ""
+  },
+  {
+   "id": "mind_blown_burst",
+   "label": "mind blown burst",
+   "description": ""
+  },
+  {
+   "id": "money-eyes",
+   "label": "money eyes",
+   "description": ""
+  },
+  {
+   "id": "mouth_hover_w",
+   "label": "mouth hover w",
+   "description": ""
+  },
+  {
+   "id": "mouth_w",
+   "label": "mouth w",
+   "description": ""
+  },
+  {
+   "id": "music_notes",
+   "label": "music notes",
+   "description": ""
+  },
+  {
+   "id": "overheat_smoke",
+   "label": "overheat smoke",
+   "description": ""
+  },
+  {
+   "id": "pale_blue_shade",
+   "label": "pale blue shade",
+   "description": ""
+  },
+  {
+   "id": "passing_crow",
+   "label": "passing crow",
+   "description": ""
+  },
+  {
+   "id": "paw_prints",
+   "label": "paw prints",
+   "description": ""
+  },
+  {
+   "id": "petrified_cracks",
+   "label": "petrified cracks",
+   "description": ""
+  },
+  {
+   "id": "puff",
+   "label": "puff",
+   "description": ""
+  },
+  {
+   "id": "question_mark",
+   "label": "question mark",
+   "description": ""
+  },
+  {
+   "id": "rawr_lettering_chest",
+   "label": "rawr lettering chest",
+   "description": ""
+  },
+  {
+   "id": "rose",
+   "label": "rose",
+   "description": ""
+  },
+  {
+   "id": "scratch_ticks",
+   "label": "scratch ticks",
+   "description": ""
+  },
+  {
+   "id": "shadowed_glare",
+   "label": "shadowed glare",
+   "description": ""
+  },
+  {
+   "id": "shake_lines",
+   "label": "shake lines",
+   "description": ""
+  },
+  {
+   "id": "shiver_chatter",
+   "label": "shiver chatter",
+   "description": ""
+  },
+  {
+   "id": "shiver_undereye",
+   "label": "shiver undereye",
+   "description": ""
+  },
+  {
+   "id": "shock_marks",
+   "label": "shock marks",
+   "description": ""
+  },
+  {
+   "id": "shock_zigzag",
+   "label": "shock zigzag",
+   "description": ""
+  },
+  {
+   "id": "sigh_puff_droop",
+   "label": "sigh puff droop",
+   "description": ""
+  },
+  {
+   "id": "single_tear",
+   "label": "single tear",
+   "description": ""
+  },
+  {
+   "id": "skunk_cloud",
+   "label": "skunk cloud",
+   "description": ""
+  },
+  {
+   "id": "sly_glint",
+   "label": "sly glint",
+   "description": ""
+  },
+  {
+   "id": "smartphone",
+   "label": "smartphone",
+   "description": ""
+  },
+  {
+   "id": "sniff_lines",
+   "label": "sniff lines",
+   "description": ""
+  },
+  {
+   "id": "snot_bubble",
+   "label": "snot bubble",
+   "description": ""
+  },
+  {
+   "id": "sorry_lettering",
+   "label": "sorry lettering",
+   "description": ""
+  },
+  {
+   "id": "soul_wisp",
+   "label": "soul wisp",
+   "description": ""
+  },
+  {
+   "id": "star3",
+   "label": "star3",
+   "description": ""
+  },
+  {
+   "id": "startle_ticks",
+   "label": "startle ticks",
+   "description": ""
+  },
+  {
+   "id": "star_pupils",
+   "label": "star pupils",
+   "description": ""
+  },
+  {
+   "id": "steam_puffs",
+   "label": "steam puffs",
+   "description": ""
+  },
+  {
+   "id": "stink_lines",
+   "label": "stink lines",
+   "description": ""
+  },
+  {
+   "id": "stomach_butterflies",
+   "label": "stomach butterflies",
+   "description": ""
+  },
+  {
+   "id": "stomp_dust",
+   "label": "stomp dust",
+   "description": ""
+  },
+  {
+   "id": "streaming_tears",
+   "label": "streaming tears",
+   "description": ""
+  },
+  {
+   "id": "suspicious-side-eye",
+   "label": "suspicious side eye",
+   "description": ""
+  },
+  {
+   "id": "sweat_drop",
+   "label": "sweat drop",
+   "description": ""
+  },
+  {
+   "id": "sweat_splash_cower",
+   "label": "sweat splash cower",
+   "description": ""
+  },
+  {
+   "id": "teary_sparkle_eyes",
+   "label": "teary sparkle eyes",
+   "description": ""
+  },
+  {
+   "id": "tear_flick_head",
+   "label": "tear flick head",
+   "description": ""
+  },
+  {
+   "id": "tehe_star",
+   "label": "tehe star",
+   "description": ""
+  },
+  {
+   "id": "texture_black_1",
+   "label": "texture black 1",
+   "description": ""
+  },
+  {
+   "id": "texture_sick_1",
+   "label": "texture sick 1",
+   "description": ""
+  },
+  {
+   "id": "texture_sick_2",
+   "label": "texture sick 2",
+   "description": ""
+  },
+  {
+   "id": "ticking-fuse",
+   "label": "ticking fuse",
+   "description": ""
+  },
+  {
+   "id": "tiny-victory-crown",
+   "label": "tiny victory crown",
+   "description": ""
+  },
+  {
+   "id": "triumph_halo",
+   "label": "triumph halo",
+   "description": ""
+  },
+  {
+   "id": "twitching-cat-ears",
+   "label": "twitching cat ears",
+   "description": ""
+  },
+  {
+   "id": "whistle_notes",
+   "label": "whistle notes",
+   "description": ""
+  },
+  {
+   "id": "wilting_flower",
+   "label": "wilting flower",
+   "description": ""
+  },
+  {
+   "id": "yawn_tear",
+   "label": "yawn tear",
+   "description": ""
+  },
+  {
+   "id": "zzz",
+   "label": "zzz",
+   "description": ""
+  }
+ ],
+ "particle": [
+  {
+   "id": "aroma-ribbons",
+   "label": "aroma ribbons",
+   "description": ""
+  },
+  {
+   "id": "butterfly-flutter",
+   "label": "butterfly flutter",
+   "description": ""
+  },
+  {
+   "id": "buzzing-flies",
+   "label": "buzzing flies",
+   "description": ""
+  },
+  {
+   "id": "cheer-streamers",
+   "label": "cheer streamers",
+   "description": ""
+  },
+  {
+   "id": "clap-sparks",
+   "label": "clap sparks",
+   "description": ""
+  },
+  {
+   "id": "cold-breeze",
+   "label": "cold breeze",
+   "description": ""
+  },
+  {
+   "id": "confetti",
+   "label": "confetti",
+   "description": ""
+  },
+  {
+   "id": "dizzy-stars",
+   "label": "dizzy stars",
+   "description": ""
+  },
+  {
+   "id": "drifting-leaves",
+   "label": "drifting leaves",
+   "description": ""
+  },
+  {
+   "id": "electric-crackle",
+   "label": "electric crackle",
+   "description": ""
+  },
+  {
+   "id": "energy-wave-charge",
+   "label": "energy wave charge",
+   "description": ""
+  },
+  {
+   "id": "fireflies",
+   "label": "fireflies",
+   "description": ""
+  },
+  {
+   "id": "fireworks-show",
+   "label": "fireworks show",
+   "description": ""
+  },
+  {
+   "id": "flower-pop",
+   "label": "flower pop",
+   "description": ""
+  },
+  {
+   "id": "fright-jolt",
+   "label": "fright jolt",
+   "description": ""
+  },
+  {
+   "id": "fume-puffs",
+   "label": "fume puffs",
+   "description": ""
+  },
+  {
+   "id": "gloom-wisps",
+   "label": "gloom wisps",
+   "description": ""
+  },
+  {
+   "id": "golden-aura",
+   "label": "golden aura",
+   "description": ""
+  },
+  {
+   "id": "golden-willow",
+   "label": "golden willow",
+   "description": ""
+  },
+  {
+   "id": "halo-rays",
+   "label": "halo rays",
+   "description": ""
+  },
+  {
+   "id": "heart-burst",
+   "label": "heart burst",
+   "description": ""
+  },
+  {
+   "id": "heart-fireworks",
+   "label": "heart fireworks",
+   "description": ""
+  },
+  {
+   "id": "hearts-v1",
+   "label": "hearts v1",
+   "description": ""
+  },
+  {
+   "id": "kiss-lips-float",
+   "label": "kiss lips float",
+   "description": ""
+  },
+  {
+   "id": "love-letter-flutter",
+   "label": "love letter flutter",
+   "description": ""
+  },
+  {
+   "id": "musical-cascade",
+   "label": "musical cascade",
+   "description": ""
+  },
+  {
+   "id": "overheat-steam",
+   "label": "overheat steam",
+   "description": ""
+  },
+  {
+   "id": "petal-drift",
+   "label": "petal drift",
+   "description": ""
+  },
+  {
+   "id": "poof-smoke",
+   "label": "poof smoke",
+   "description": ""
+  },
+  {
+   "id": "question-orbit",
+   "label": "question orbit",
+   "description": ""
+  },
+  {
+   "id": "rage-aura",
+   "label": "rage aura",
+   "description": ""
+  },
+  {
+   "id": "rage-embers",
+   "label": "rage embers",
+   "description": ""
+  },
+  {
+   "id": "rain-cloud",
+   "label": "rain cloud",
+   "description": ""
+  },
+  {
+   "id": "rose-bloom-burst",
+   "label": "rose bloom burst",
+   "description": ""
+  },
+  {
+   "id": "shooting-stars",
+   "label": "shooting stars",
+   "description": ""
+  },
+  {
+   "id": "shoujo-sparkle-frame",
+   "label": "shoujo sparkle frame",
+   "description": ""
+  },
+  {
+   "id": "snow-crystal-flurry",
+   "label": "snow crystal flurry",
+   "description": ""
+  },
+  {
+   "id": "sparkle-bubbles",
+   "label": "sparkle bubbles",
+   "description": ""
+  },
+  {
+   "id": "sparkle-hearts",
+   "label": "sparkle hearts",
+   "description": ""
+  },
+  {
+   "id": "spit-spray-mist",
+   "label": "spit spray mist",
+   "description": ""
+  },
+  {
+   "id": "star-burst",
+   "label": "star burst",
+   "description": ""
+  },
+  {
+   "id": "stink-miasma",
+   "label": "stink miasma",
+   "description": ""
+  },
+  {
+   "id": "sweat-spray",
+   "label": "sweat spray",
+   "description": ""
+  },
+  {
+   "id": "ta-da-glitter",
+   "label": "ta da glitter",
+   "description": ""
+  },
+  {
+   "id": "twinkle-shimmer",
+   "label": "twinkle shimmer",
+   "description": ""
+  }
+ ],
+ "scene": [
+  {
+   "id": "awkward-silence",
+   "label": "awkward silence",
+   "description": ""
+  },
+  {
+   "id": "dark",
+   "label": "dark",
+   "description": ""
+  },
+  {
+   "id": "light-streak",
+   "label": "light streak",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-admiration",
+   "label": "scene vfx emotion admiration",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-admiration-b",
+   "label": "scene vfx emotion admiration b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-amusement",
+   "label": "scene vfx emotion amusement",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-amusement-b",
+   "label": "scene vfx emotion amusement b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-anger",
+   "label": "scene vfx emotion anger",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-anger-b",
+   "label": "scene vfx emotion anger b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-annoyance",
+   "label": "scene vfx emotion annoyance",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-annoyance-b",
+   "label": "scene vfx emotion annoyance b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-caring",
+   "label": "scene vfx emotion caring",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-caring-b",
+   "label": "scene vfx emotion caring b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-confidence",
+   "label": "scene vfx emotion confidence",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-confidence-b",
+   "label": "scene vfx emotion confidence b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-confusion",
+   "label": "scene vfx emotion confusion",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-confusion-b",
+   "label": "scene vfx emotion confusion b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-confusion-b-backdrop",
+   "label": "scene vfx emotion confusion b backdrop",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-curiosity",
+   "label": "scene vfx emotion curiosity",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-curiosity-b",
+   "label": "scene vfx emotion curiosity b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-desire",
+   "label": "scene vfx emotion desire",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-desire-b",
+   "label": "scene vfx emotion desire b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-disappointment",
+   "label": "scene vfx emotion disappointment",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-disapproval",
+   "label": "scene vfx emotion disapproval",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-disapproval-b",
+   "label": "scene vfx emotion disapproval b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-disgust",
+   "label": "scene vfx emotion disgust",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-disgust-b",
+   "label": "scene vfx emotion disgust b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-embarrassment",
+   "label": "scene vfx emotion embarrassment",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-embarrassment-b",
+   "label": "scene vfx emotion embarrassment b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-excitement",
+   "label": "scene vfx emotion excitement",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-excitement-b",
+   "label": "scene vfx emotion excitement b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-fear",
+   "label": "scene vfx emotion fear",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-fear-b",
+   "label": "scene vfx emotion fear b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-fear-b-backdrop",
+   "label": "scene vfx emotion fear b backdrop",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-gratitude",
+   "label": "scene vfx emotion gratitude",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-gratitude-b",
+   "label": "scene vfx emotion gratitude b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-grief",
+   "label": "scene vfx emotion grief",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-grief-b",
+   "label": "scene vfx emotion grief b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-joy",
+   "label": "scene vfx emotion joy",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-joy-b",
+   "label": "scene vfx emotion joy b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-love",
+   "label": "scene vfx emotion love",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-love-b",
+   "label": "scene vfx emotion love b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-nervousness",
+   "label": "scene vfx emotion nervousness",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-nervousness-b",
+   "label": "scene vfx emotion nervousness b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-nervousness-b-backdrop",
+   "label": "scene vfx emotion nervousness b backdrop",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-optimism",
+   "label": "scene vfx emotion optimism",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-optimism-b",
+   "label": "scene vfx emotion optimism b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-remorse",
+   "label": "scene vfx emotion remorse",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-remorse-b",
+   "label": "scene vfx emotion remorse b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-respect",
+   "label": "scene vfx emotion respect",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-respect-b",
+   "label": "scene vfx emotion respect b",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-sadness",
+   "label": "scene vfx emotion sadness",
+   "description": ""
+  },
+  {
+   "id": "scene-vfx-emotion-sadness-b",
+   "label": "scene vfx emotion sadness b",
+   "description": ""
+  }
+ ]
+}

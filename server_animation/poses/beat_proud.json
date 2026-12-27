@@ -1,0 +1,14 @@
+{
+  "name": "Beat Proud",
+  "version": "1.0",
+  "description": "Tall confident chest-out stance",
+  "offsets": {"neck": {"x": -4}, "head": {"x": -8}, "chest": {"x": -10}, "upperChest": {"x": -5}},
+  "absolute": {
+    "leftUpperArm": {"x": 10, "y": -12, "z": 18},
+    "leftLowerArm": {"x": 0, "y": -20, "z": 0},
+    "rightUpperArm": {"x": 10, "y": 12, "z": -18},
+    "rightLowerArm": {"x": 0, "y": 20, "z": 0},
+    "leftHand": {"x": 0, "y": 0, "z": -4},
+    "rightHand": {"x": 0, "y": 0, "z": 4}
+  }
+}

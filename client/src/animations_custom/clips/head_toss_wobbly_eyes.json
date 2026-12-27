@@ -1,0 +1,269 @@
+{
+  "name": "Head toss, wobbly eyes",
+  "version": "1.0",
+  "duration": 4.5,
+  "loop": false,
+  "blendIn": 0.25,
+  "blendOut": 0.35,
+  "channels": {
+    "bone.head.y": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 0.35,
+        "v": -22,
+        "ease": "overshoot"
+      },
+      {
+        "t": 1.6,
+        "v": -22,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.4,
+        "v": 0,
+        "ease": "overshoot"
+      },
+      {
+        "t": 4.5,
+        "v": 0
+      }
+    ],
+    "bone.neck.y": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 0.35,
+        "v": -10,
+        "ease": "overshoot"
+      },
+      {
+        "t": 1.6,
+        "v": -10,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.4,
+        "v": 0
+      }
+    ],
+    "bone.head.z": [
+      {
+        "t": 0,
+        "v": 0
+      },
+      {
+        "t": 0.35,
+        "v": 6,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 1.6,
+        "v": 6,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.4,
+        "v": 0
+      }
+    ],
+    "hair.windX": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "overshoot"
+      },
+      {
+        "t": 0.3,
+        "v": 0.9,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 1.8,
+        "v": 0.4,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.2,
+        "v": 0
+      }
+    ],
+    "hair.windZ": [
+      {
+        "t": 0,
+        "v": 0
+      },
+      {
+        "t": 0.5,
+        "v": -0.3,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.5,
+        "v": 0
+      }
+    ],
+    "hair.loose": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 0.4,
+        "v": 0.8,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.6,
+        "v": 0
+      }
+    ],
+    "iris.jelly": [
+      {
+        "t": 0,
+        "v": 1.6
+      },
+      {
+        "t": 4.5,
+        "v": 1.6
+      }
+    ],
+    "iris.scale": [
+      {
+        "t": 0,
+        "v": 1,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 0.6,
+        "v": 1.08,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.4,
+        "v": 1
+      }
+    ],
+    "emotion.happy": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 0.5,
+        "v": 0.6,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.5,
+        "v": 0.3
+      }
+    ],
+    "pupil.x": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "overshoot"
+      },
+      {
+        "t": 0.3,
+        "v": -0.5,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 1.6,
+        "v": -0.5,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.3,
+        "v": 0
+      }
+    ],
+    "eyelid.both": [
+      {
+        "t": 0.84,
+        "v": 1,
+        "ease": "easeIn"
+      },
+      {
+        "t": 0.9,
+        "v": 0,
+        "ease": "hold"
+      },
+      {
+        "t": 0.94,
+        "v": 0,
+        "ease": "easeOut"
+      },
+      {
+        "t": 1.03,
+        "v": 1
+      },
+      {
+        "t": 1.44,
+        "v": 1,
+        "ease": "easeIn"
+      },
+      {
+        "t": 1.5,
+        "v": 0,
+        "ease": "hold"
+      },
+      {
+        "t": 1.62,
+        "v": 0,
+        "ease": "easeOut"
+      },
+      {
+        "t": 1.71,
+        "v": 1
+      },
+      {
+        "t": 2.94,
+        "v": 1,
+        "ease": "easeIn"
+      },
+      {
+        "t": 3,
+        "v": 0,
+        "ease": "hold"
+      },
+      {
+        "t": 3.04,
+        "v": 0,
+        "ease": "easeOut"
+      },
+      {
+        "t": 3.13,
+        "v": 1
+      }
+    ],
+    "iris.squash": [
+      {
+        "t": 3.6,
+        "v": 0,
+        "ease": "hold"
+      },
+      {
+        "t": 3.65,
+        "v": 0.8,
+        "ease": "hold"
+      },
+      {
+        "t": 3.8,
+        "v": 0
+      }
+    ]
+  },
+  "blocks": [],
+  "vfx": []
+}

@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-nova"
+version = "0.1.0"
+description = "Local AI avatar: ASR -> LLM -> TTS -> VRM client (Project Nova)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    # Server (chat_server, vrm_server, server_animation)
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "pydantic>=2.0",
+    "websockets>=12.0",
+    "httpx>=0.27",
+    "requests>=2.31",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "coloredlogs>=15.0",
+    "numpy>=1.26",
+    "soundfile>=0.12",
+    "psutil>=5.9",
+    "openai>=1.30",          # OpenAI-compatible client (Ollama / GitHub Models)
+]
+
+[project.optional-dependencies]
+# Speech input (server/asr_client)
+asr = [
+    "sounddevice>=0.4.6",
+    "faster-whisper>=1.0",
+    "torch>=2.1",
+]
+# Memory / RAG / sentence chunking
+memory = [
+    "sentence-transformers>=2.7",
+    "faiss-cpu>=1.8",
+    "wtpsplit>=2.0",
+    "librosa>=0.10",
+]
+# VTube Studio bridge (vts/) - see also vts/requirements.txt
+vts = [
+    "pyaudio>=0.2.14",
+]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+    "ruff>=0.5",
+]
+
+# The code is deliberately NOT packaged as an installable package (flat imports
+# like ``chat_server`` / ``config_hub`` + sys.path bootstrap in the entry
+# points). ``pip install .`` therefore only installs the dependencies.
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["services/tests"]
+pythonpath = [".", "server", "server/process"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["asr_client/whisper_streaming", "client"]
+
+[tool.ruff.lint]
+# BLE001/S110: catch specific errors. A catch-all must log the traceback or re-raise.
+select = ["E", "F", "W", "B", "I", "UP", "BLE001", "S110"]
+# E402: unavoidable due to the deliberate sys.path bootstrap in the entry points
+ignore = ["E501", "E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["asr_client", "chat_server", "config_hub", "llm_funcs", "process", "tts_func", "vrm_func"]

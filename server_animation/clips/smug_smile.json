@@ -1,0 +1,144 @@
+{
+  "name": "Smug smile",
+  "version": "1.0",
+  "duration": 3.2,
+  "loop": false,
+  "blendIn": 0.25,
+  "blendOut": 0.35,
+  "channels": {
+    "emotion.happy": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 0.6,
+        "v": 0.45,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.4,
+        "v": 0.45,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.2,
+        "v": 0
+      }
+    ],
+    "eyelid.both": [
+      {
+        "t": 0,
+        "v": 1,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 0.7,
+        "v": 0.55,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.4,
+        "v": 0.55,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.2,
+        "v": 1
+      }
+    ],
+    "pupil.x": [
+      {
+        "t": 0,
+        "v": 0
+      },
+      {
+        "t": 0.8,
+        "v": -0.5,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.2,
+        "v": -0.5,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3,
+        "v": 0
+      }
+    ],
+    "bone.head.z": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 0.8,
+        "v": -8,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.4,
+        "v": -8,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.2,
+        "v": 0
+      }
+    ],
+    "bone.head.x": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 0.8,
+        "v": -4,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.4,
+        "v": -4,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.2,
+        "v": 0
+      }
+    ],
+    "bone.chest.y": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 0.9,
+        "v": 5,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.4,
+        "v": 5,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.2,
+        "v": 0
+      }
+    ]
+  },
+  "blocks": [],
+  "vfx": [
+    {
+      "kind": "particle",
+      "id": "sparkle",
+      "time": 1,
+      "stopAt": 2.4
+    }
+  ]
+}

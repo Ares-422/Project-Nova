@@ -1,0 +1,54 @@
+{
+  "name": "Hands together (please)",
+  "version": "1.0",
+  "description": "Hands together in front of the chest",
+  "offsets": {
+    "head": {
+      "x": 4
+    }
+  },
+  "absolute": {
+    "leftUpperArm": {
+      "x": 31.8,
+      "y": -44.2,
+      "z": -46.0
+    },
+    "leftLowerArm": {
+      "x": 0,
+      "y": -128.0,
+      "z": 0
+    },
+    "rightUpperArm": {
+      "x": 31.8,
+      "y": 44.2,
+      "z": 46.0
+    },
+    "rightLowerArm": {
+      "x": 0,
+      "y": 128.0,
+      "z": 0
+    },
+    "leftHand": {
+      "x": 0,
+      "y": 0,
+      "z": -8
+    },
+    "rightHand": {
+      "x": 0,
+      "y": 0,
+      "z": 8
+    },
+    "leftIndexProximal": {
+      "x": 12
+    },
+    "leftMiddleProximal": {
+      "x": 12
+    },
+    "rightIndexProximal": {
+      "x": 12
+    },
+    "rightMiddleProximal": {
+      "x": 12
+    }
+  }
+}

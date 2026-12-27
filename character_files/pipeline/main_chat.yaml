@@ -1,0 +1,94 @@
+# ============================================================
+#  main_chat.yaml  -  Chat server (server/main_chat.py)
+#  Ports and addresses: ../services_config.yaml
+#  Changes take effect after restarting the servers.
+# ============================================================
+
+main_chat:
+
+  # ----------------------------------------------------------
+  #  VOICE
+  # ----------------------------------------------------------
+  tts:
+    server_url: ""          # empty = chatterbox from services_config.yaml
+    language: "en"
+    # false: wait for the whole reply, then speak it once (exact timing for animations/VFX).
+    # true: speak sentence by sentence while the model is still writing.
+    streaming: false
+
+  lip_sync:
+    # Rhubarb on/off. On: timed mouth shapes, needs rhubarb.exe in
+    # tools/Rhubarb-Lip-Sync-1.14.0-Windows/ and delays each reply a little.
+    # Off: the mouth follows the audio signal.
+    rhubarb: true
+    timeout_seconds: 15     # after this the reply plays without Rhubarb shapes
+
+  # ----------------------------------------------------------
+  #  AVATAR
+  # ----------------------------------------------------------
+  avatar:
+    vrm_server_url: ""      # empty = services_config.yaml
+    default_expression: "neutral"
+    fallback_animation: null  # used when a reply has none; must be a valid animation name
+
+  # ----------------------------------------------------------
+  #  LANGUAGE MODEL   (model and sampling: llm_system_config.yaml)
+  # ----------------------------------------------------------
+  llm:
+    timeout_seconds: 30     # 0 = no timeout
+
+  # ----------------------------------------------------------
+  #  COMPANION
+  # ----------------------------------------------------------
+  companion:
+    # A new message stops the current reply (also: POST /interrupt).
+    # Turn off if your microphone picks up Nova's own voice.
+    interrupt: true
+
+    # Mood (good/bad, calm/excited). Changes with the [EMOTION:] tags and fades back.
+    mood:
+      enabled: true
+      baseline_valence: 0.2     # -1 .. 1
+      baseline_energy: 0.0      # -1 .. 1
+      half_life_minutes: 30     # time until half of a mood swing is gone
+      step: 0.15                # how strongly one reply moves the mood
+
+    # Relationship: five levels that change behaviour, mood and unlock poses/effects.
+    # Points never drop just because you were away.
+    relationship:
+      enabled: true
+      style: romantic          # romantic | friend
+      max_gain_per_day: 8      # level 2/3/4/5 need 30/80/160/280 points
+      max_loss_per_day: 6
+      proactive_from_level: 1  # 1 = Nova may start conversations right away
+      # Poses / effects that are locked until a level:
+      unlocks:
+        2: [talk_lively_both, talk_wide_both]
+        3: [talk_cheerful]
+        4: [talk_heartfelt_open, talk_lean_in, heart-burst]
+
+    # Nova starts talking on her own after a quiet period. Needs a connected avatar.
+    # After one such message she stays silent until you answer.
+    proactive:
+      enabled: true
+      min_idle_minutes: 20
+      max_idle_minutes: 40
+      max_per_day: 6
+      quiet_hours: ["23:00", "08:00"]
+
+  # ----------------------------------------------------------
+  #  LOGGING
+  # ----------------------------------------------------------
+  logging:
+    level: "INFO"           # DEBUG | INFO | WARNING | ERROR
+
+# Browser origins that may call the chat and VRM server
+cors_origins:
+  - "http://localhost:5173"
+  - "http://127.0.0.1:5173"
+  - "http://localhost:8000"
+  - "http://127.0.0.1:8000"
+  - "http://localhost:8080"
+  - "http://127.0.0.1:8080"
+  - "http://localhost:3000"
+  - "http://127.0.0.1:3000"

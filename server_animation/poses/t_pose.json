@@ -1,0 +1,28 @@
+{
+  "name": "T-pose",
+  "version": "1.0",
+  "description": "Arms straight out to the sides (rig reference pose)",
+  "offsets": {},
+  "absolute": {
+    "leftUpperArm": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "leftLowerArm": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rightUpperArm": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rightLowerArm": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  }
+}

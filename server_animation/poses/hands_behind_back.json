@@ -1,0 +1,28 @@
+{
+  "name": "Hands behind back",
+  "version": "1.0",
+  "description": "",
+  "offsets": {
+    "head": {
+      "x": -2
+    },
+    "chest": {
+      "x": -4
+    },
+    "leftUpperArm": {
+      "y": 40,
+      "z": 5
+    },
+    "leftLowerArm": {
+      "y": 15
+    },
+    "rightUpperArm": {
+      "y": -40,
+      "z": -5
+    },
+    "rightLowerArm": {
+      "y": -15
+    }
+  },
+  "absolute": {}
+}

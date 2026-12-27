@@ -1,0 +1,38 @@
+{
+  "name": "Stretch (arms up)",
+  "version": "1.0",
+  "description": "Both arms straight overhead, leaning back",
+  "offsets": {
+    "chest": {
+      "x": -10
+    },
+    "upperChest": {
+      "x": -6
+    },
+    "head": {
+      "x": -12
+    }
+  },
+  "absolute": {
+    "leftUpperArm": {
+      "x": 0,
+      "y": -10,
+      "z": 90
+    },
+    "leftLowerArm": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rightUpperArm": {
+      "x": 0,
+      "y": 10,
+      "z": -90
+    },
+    "rightLowerArm": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  }
+}

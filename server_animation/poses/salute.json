@@ -1,0 +1,21 @@
+{
+  "name": "Salute",
+  "version": "1.0",
+  "description": "",
+  "offsets": {
+    "head": {
+      "x": -4
+    },
+    "chest": {
+      "x": -3
+    },
+    "rightUpperArm": {
+      "y": 35,
+      "z": -75
+    },
+    "rightLowerArm": {
+      "y": 130
+    }
+  },
+  "absolute": {}
+}

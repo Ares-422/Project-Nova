@@ -1,0 +1,57 @@
+# ============================================================
+#  tts_config.yaml  -  Voice and TTS engine
+#  Server address and language: ../pipeline/main_chat.yaml (tts:)
+#  Loaded at startup via ConfigHub (env: TTS_CONFIG_PATH).
+#  Fallback: tts_client_config block in character_config.yaml.
+# ============================================================
+
+tts_client_config:
+
+  # ----------------------------------------------------------
+  #  SERVER
+  # ----------------------------------------------------------
+
+  # Timeout for the health check (seconds)
+  health_check_timeout: 2
+
+  # Chunk size when streaming the audio data (bytes)
+  stream_chunk_size: 8192
+
+  # Chatterbox Turbo (OpenAI-compatible API) for fast CUDA synthesis
+  api_format: "chatterbox"
+  model: "chatterbox-turbo"
+
+  # Boost TTS output by 6 dB; peaks are limited before clipping.
+  output_gain_db: 6.0
+
+  # Emotions are kept as metadata for the VRM; only the additional
+  # emotion direction instruction is not inserted into the TTS text.
+  emotion_directions: false
+
+
+  # ----------------------------------------------------------
+  #  REFERENCE AUDIO
+  # ----------------------------------------------------------
+
+  # Path to the reference audio file (absolute or relative to the project root)
+  ref_audio_path: "server_tts/reference_audio/ref_audio3.wav"
+
+  # Exact spoken text of the reference recording (voice cloning)
+  prompt_text: " Oh, hello there! It's so nice to meet you. I hope you're having a wonderful day. I just love sunshine, don't you? It makes everything feel so bright and happy. Sometimes I like to hum little tunes while I'm walking. It's just so peaceful. Maybe we can share some yummy snacks later."
+  # Alternative transcript, kept for reference:
+# This is a sample voice for you to just get started with because it sounds kind of cute but just make sure this doesn't have long silences.
+# Uh, warriors in masks have a way of capturing people's imaginations. They're often seen as incarnations of heroes, nature, or the gods. One much-loved urban legend tells the tale of a masked hero who valiantly rescued a drunken witch and then went door to door waking up the entire neighborhood in the middle of the night, all while carrying her over her shoulder. I mean, I hardly had much of a reputation left anyway, so it's not like I care. Why would I care? I wish nothing but the best for her, obviously. As payback, I mean, to pay her back for her help, may all of her meals be mushrooms for 10 days.
+  prompt_lang: "en"
+
+  # ----------------------------------------------------------
+  #  GENERATION
+  # ----------------------------------------------------------
+
+  # Language of the text to synthesize (main_chat.yaml: tts.language wins)
+  text_lang: "en"
+
+  # Retry attempts on failed generation
+  max_retries: 2
+
+  # Wait time between retries (seconds)
+  retry_delay: 1.0

@@ -1,0 +1,39 @@
+{
+  "name": "Point forward",
+  "version": "1.0",
+  "description": "Right arm pointing straight ahead",
+  "offsets": {
+    "head": {
+      "y": -4
+    }
+  },
+  "absolute": {
+    "rightUpperArm": {
+      "x": 0,
+      "y": 90,
+      "z": -10
+    },
+    "rightLowerArm": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rightHand": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rightIndexProximal": {
+      "x": 0
+    },
+    "rightMiddleProximal": {
+      "x": 45
+    },
+    "rightRingProximal": {
+      "x": 45
+    },
+    "rightLittleProximal": {
+      "x": 45
+    }
+  }
+}

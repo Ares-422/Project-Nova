@@ -1,0 +1,14 @@
+{
+  "name": "Head tilt left",
+  "version": "1.0",
+  "description": "Head tilted to the left",
+  "offsets": {
+    "head": {
+      "z": 15
+    },
+    "neck": {
+      "z": 5
+    }
+  },
+  "absolute": {}
+}

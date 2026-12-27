@@ -1,0 +1,36 @@
+# ============================================================
+#  asr_config.yaml  -  Speech input (asr_client/)
+#  Device and compute type are detected automatically (CUDA or CPU).
+# ============================================================
+
+# --- Connection ---------------------------------------------
+chat_server_url: ""          # chat server address
+
+# --- Mode ---------------------------------------------------
+mode: speech                 # speech | ptt | streaming
+
+# --- Recording ----------------------------------------------
+output_file: conversation.wav
+samplerate: 16000
+channels: 1
+device: null                 # microphone; null = system default
+chunk_size: 2048
+audio_dtype: float32
+silence_threshold: 0.015
+silence_duration: 0.8
+max_duration: 120.0
+wait_for_speech_timeout: 20.0
+
+# --- Transcription (faster-whisper) -------------------------
+model_name: base.en
+language: en
+initial_prompt: The following is a conversation between UserName and Nova.
+temperature: 0.0
+vad_filter: true
+cpu_beam_size: 1
+cuda_beam_size: 5
+
+# --- Streaming (only with mode: streaming) ------------------
+streaming_min_chunk_duration_s: 1.0
+streaming_buffer_trim_s: 15.0
+streaming_log_partial: false

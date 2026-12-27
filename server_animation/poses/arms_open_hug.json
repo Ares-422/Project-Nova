@@ -1,0 +1,25 @@
+{
+  "name": "Arms open (hug)",
+  "version": "1.0",
+  "description": "",
+  "offsets": {
+    "head": {
+      "z": 4
+    },
+    "leftUpperArm": {
+      "y": -35,
+      "z": 55
+    },
+    "leftLowerArm": {
+      "y": -15
+    },
+    "rightUpperArm": {
+      "y": 35,
+      "z": -55
+    },
+    "rightLowerArm": {
+      "y": 15
+    }
+  },
+  "absolute": {}
+}

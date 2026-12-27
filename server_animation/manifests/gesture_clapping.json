@@ -1,0 +1,19 @@
+{
+  "name": "gesture_clapping",
+  "version": "1.0",
+  "description": "Clapping",
+  "AnimationPath": "animations/gesture_clapping.vrma",
+  "tags": ["gesture","applause"],
+  "loop": false,
+  "FacialExpressions": {
+    "happy": 0.7,
+    "surprised": 0.3
+  },
+  "VokalExpressions": {
+    "aa": 0.0,
+    "ee": 0.0,
+    "ih": 0.0,
+    "oh": 0.0,
+    "ou": 0.0
+  }
+}

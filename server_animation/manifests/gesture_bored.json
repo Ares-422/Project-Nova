@@ -1,0 +1,19 @@
+{
+  "name": "gesture_bored",
+  "version": "1.0",
+  "description": "Bored",
+  "AnimationPath": "animations/gesture_bored.vrma",
+  "tags": ["gesture","bored"],
+  "loop": false,
+  "FacialExpressions": {
+    "relaxed": 0.6,
+    "neutral": 0.4
+  },
+  "VokalExpressions": {
+    "aa": 0.0,
+    "ee": 0.0,
+    "ih": 0.0,
+    "oh": 0.0,
+    "ou": 0.0
+  }
+}

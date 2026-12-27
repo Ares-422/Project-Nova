@@ -1,0 +1,19 @@
+{
+  "name": "gesture_strafe_walk_left",
+  "version": "1.0",
+  "description": "Strafe walking left",
+  "AnimationPath": "animations/gesture_strafe_walk_left.fbx",
+  "tags": ["gesture","direction"],
+  "loop": false,
+  "FacialExpressions": {
+    "neutral": 0.8,
+    "relaxed": 0.2
+  },
+  "VokalExpressions": {
+    "aa": 0.0,
+    "ee": 0.0,
+    "ih": 0.0,
+    "oh": 0.0,
+    "ou": 0.0
+  }
+}

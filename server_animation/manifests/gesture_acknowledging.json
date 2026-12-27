@@ -1,0 +1,19 @@
+{
+  "name": "gesture_acknowledging",
+  "version": "1.0",
+  "description": "Acknowledging gesture",
+  "AnimationPath": "animations/gesture_Acknowledging.vrma",
+  "tags": ["gesture","agreement"],
+  "loop": false,
+  "FacialExpressions": {
+    "neutral": 0.7,
+    "relaxed": 0.3
+  },
+  "VokalExpressions": {
+    "aa": 0.0,
+    "ee": 0.0,
+    "ih": 0.0,
+    "oh": 0.0,
+    "ou": 0.0
+  }
+}

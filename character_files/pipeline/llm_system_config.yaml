@@ -1,0 +1,65 @@
+# ============================================================
+#  llm_system_config.yaml  -  Language model, memory and prompt limits
+#  Persona and name: ../character/character_config.yaml
+# ============================================================
+
+general:
+  history_file: ""
+
+api:
+  provider: "ollama"
+  model: "nova-v4:latest" # fluffy/llama-3.1-8b-stheno-v3.4:latest or openai/gpt-4o-mini
+  endpoint: ""                # loaded from services_config.yaml via config_hub.HUB
+  api_key: ""                    # GITHUB_TOKEN from llm_funcs/.env
+  skip_connection_test: false
+  keep_client_on_test_failure: false
+  ssl_verify: false              # Dev/Proxy only; prefer ca_bundle in production
+  ca_bundle: ""
+  temperature: 0.75
+  top_p: 0.9
+  max_tokens: 110   # ~2-3 short sentences; longer replies are cut at the last full sentence
+  num_ctx: 8192
+  repeat_penalty: 1.1   # 1.0 let the model parrot earlier text; raise to 1.15 if it still does
+  repeat_last_n: 128
+  max_retries: 3
+  retry_backoff: 0.5            # seconds between retry attempts
+  ollama_timeout: 120
+
+# ── Animation Server ────────────────────────────────────────────
+animation_server:
+  url: ""                       # loaded from services_config.yaml via config_hub.HUB
+  cache_ttl: 300                 # seconds until the animation list is reloaded
+  fail_cooldown: 60              # seconds pause after a connection error
+  max_retries: 3                 # maximum connection attempts to the animation server
+
+optimization:
+  history_limit: 0                  # 0 = all messages in the current session
+  rolling_window_messages: 16
+  max_reply_sentences: 3            # cut replies after N spoken sentences (0 = off)
+  rolling_window_evict_messages: 2
+  lorebook_file: character_files/character/Lorebook.json
+
+memory:
+  db_file: memory/nova_memory.sqlite3
+  core_card_file: memory/core_card.txt
+  extract_every_turns: 8
+  note_limit: 300
+  retrieval_limit: 3
+  min_score: 0.45
+  semantic_min_score: 0.58
+  semantic: false
+  utility_model: ""   # optional neutral model (e.g. mistral-nemo) for summary/extraction; empty = persona model
+  # Session notepad: after each substantial user message a small model updates notes about THIS
+  # session (background, JSON-constrained). At shutdown they are promoted to long-term notes and
+  # a one-paragraph episode summary is stored ("last time we talked about ...").
+  # notepad: false -> old behaviour (batch extraction every `extract_every_turns` user messages).
+  notepad: true
+  notepad_file: memory/session_notepad.json
+  notepad_max_lines: 15
+  episodes: true
+  prompt_budget_chars: 1400   # max size of the memory block in the prompt (~4 chars per token)
+  semantic_model: sentence-transformers/all-MiniLM-L6-v2
+
+logging:
+  level: "INFO"
+  color: true

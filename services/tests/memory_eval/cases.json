@@ -1,0 +1,30 @@
+{
+  "notes": [
+    {"kind": "fact",   "text": "User plays guitar in a local band"},
+    {"kind": "fact",   "text": "User studies biology at university"},
+    {"kind": "fact",   "text": "User is allergic to peanuts", "importance": 3},
+    {"kind": "fact",   "text": "User prefers black coffee without sugar"},
+    {"kind": "person", "text": "Mia is the sister of the user and lives in Hamburg"},
+    {"kind": "person", "text": "Tom is the roommate of the user"},
+    {"kind": "thread", "text": "User is learning to cook Italian pasta dishes"},
+    {"kind": "thread", "text": "User is saving money for a trip to Japan"},
+    {"kind": "fact",   "text": "User works night shifts at a hospital"},
+    {"kind": "fact",   "text": "User has a cat named Pixel"}
+  ],
+  "cases": [
+    {"query": "I want to play some guitar songs",            "expect": ["guitar"]},
+    {"query": "What should I eat, I'm allergic to nuts?",     "expect": ["peanuts"]},
+    {"query": "my sister Mia called me today",                "expect": ["Mia"]},
+    {"query": "How is my roommate Tom doing?",                "expect": ["Tom"]},
+    {"query": "I made carbonara pasta yesterday",             "expect": ["pasta"]},
+    {"query": "planning my trip to Japan next year",          "expect": ["Japan"]},
+    {"query": "my cat Pixel knocked over a glass",            "expect": ["Pixel"]},
+    {"query": "I have to study for my biology exam",          "expect": ["biology"]},
+    {"query": "I am tired after my night shift at the hospital", "expect": ["night shifts"]},
+    {"query": "could you make me a coffee",                   "expect": ["coffee"]},
+    {"query": "What a beautiful sunny day",                   "expect": [], "note": "small talk must recall nothing"},
+    {"query": "Tell me a joke about space",                   "expect": [], "note": "unrelated topic must recall nothing"},
+    {"query": "How are you doing today?",                     "expect": [], "note": "greeting must recall nothing"}
+  ],
+  "thresholds": {"recall": 0.85, "false_positive_rate": 0.15}
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Lean forward (curious)",
+  "version": "1.0",
+  "description": "Upper body leaning toward the viewer",
+  "offsets": {
+    "hips": {
+      "x": 5
+    },
+    "spine": {
+      "x": 12
+    },
+    "chest": {
+      "x": 10
+    },
+    "head": {
+      "x": -8
+    }
+  },
+  "absolute": {}
+}

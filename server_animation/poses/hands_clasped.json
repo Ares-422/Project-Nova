@@ -1,0 +1,62 @@
+{
+  "name": "Hands clasped",
+  "version": "1.0",
+  "description": "Hands held together in front of the waist",
+  "offsets": {},
+  "absolute": {
+    "leftUpperArm": {
+      "x": 31.7,
+      "y": -54.1,
+      "z": -49.2
+    },
+    "leftLowerArm": {
+      "x": 0,
+      "y": -82.0,
+      "z": 0
+    },
+    "rightUpperArm": {
+      "x": 31.7,
+      "y": 54.1,
+      "z": 49.2
+    },
+    "rightLowerArm": {
+      "x": 0,
+      "y": 82.0,
+      "z": 0
+    },
+    "leftHand": {
+      "x": 0,
+      "y": 0,
+      "z": 8
+    },
+    "rightHand": {
+      "x": 0,
+      "y": 0,
+      "z": -8
+    },
+    "leftIndexProximal": {
+      "x": 18
+    },
+    "leftIndexIntermediate": {
+      "x": 24
+    },
+    "leftMiddleProximal": {
+      "x": 18
+    },
+    "leftMiddleIntermediate": {
+      "x": 24
+    },
+    "rightIndexProximal": {
+      "x": 18
+    },
+    "rightIndexIntermediate": {
+      "x": 24
+    },
+    "rightMiddleProximal": {
+      "x": 18
+    },
+    "rightMiddleIntermediate": {
+      "x": 24
+    }
+  }
+}

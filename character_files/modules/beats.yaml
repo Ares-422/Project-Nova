@@ -1,0 +1,93 @@
+# =============================================================================
+# beats.yaml - Beat-Modus (POC): the LLM only picks ONE small "beat" word per
+# sentence, the server (chat_server/choreographer.py) turns it into pose / clip /
+# motion blocks / VFX using character_files/modules/asset_registry.yaml.
+#
+# enabled: false  -> the old behaviour (VFX/MOTION/CUSTOM tags in the prompt) is
+#                    used again, nothing of the beat code runs.
+# =============================================================================
+enabled: true
+
+# --- Prompt ---------------------------------------------------------------
+max_beats_per_reply: 8          # beat tags beyond this are ignored
+
+# --- Beats: the ONLY vocabulary the LLM sees -------------------------------
+# hint        short phrase for the prompt (keep it tiny, the model is 8B)
+# expression  face fallback if the LLM wrote no [EXPRESSION] (face stays LLM's job)
+# emotions    emotion labels that map to this beat in the fallback classifier
+# energy      low | mid | high (used when picking assets)
+# base        base intensity 0..1 (scaled by [EMOTION x 0.8] and punctuation)
+# layers      probability that this layer fires for the beat
+#             (pose = held body pose, clip = custom clip/sequence leads the
+#              body INSTEAD of a pose, gaze/head = motion blocks, vfx = effects)
+beats:
+  shy: {hint: "shy, looks away",         expression: sad,       emotions: [afraid],     energy: low,  base: 0.5, layers: {pose: 1.0, clip: 0.2, gaze: 1.0, head: 1.0, vfx: 1.0}}
+  embarrassed:    {hint: "blushing, unsure smile", expression: happy,   emotions: [],           energy: low,  base: 0.6, layers: {pose: 1.0, clip: 0.2, gaze: 1.0, head: 1.0, vfx: 1.0}}
+  teasing:     {hint: "cheeky, playful",         expression: happy,     emotions: [],           energy: mid,  base: 0.6, layers: {pose: 1.0, clip: 0.2, gaze: 1.0, head: 1.0, vfx: 1.0}}
+  surprised: {hint: "startled, surprised",   expression: surprised, emotions: [surprised],  energy: high, base: 0.8, layers: {pose: 1.0, clip: 0.2, gaze: 1.0, head: 1.0, vfx: 1.0}}
+  annoyed:     {hint: "annoyed, eye-roll",      expression: angry,     emotions: [angry, disgusted], energy: mid, base: 0.6, layers: {pose: 1.0, clip: 0.2, gaze: 1.0, head: 1.0, vfx: 1.0}}
+  thoughtful: {hint: "thinking it over",      expression: neutral,   emotions: [calm],      energy: low,  base: 0.5, layers: {pose: 1.0, clip: 0.2, gaze: 1.0, head: 1.0, vfx: 1.0}}
+  sad:     {hint: "sad, downcast",         expression: sad,       emotions: [sad, melancholic], energy: low, base: 0.6, layers: {pose: 1.0, clip: 0.2, gaze: 1.0, head: 1.0, vfx: 1.0}}
+  proud:       {hint: "proud, confident",       expression: happy,     emotions: [],           energy: mid,  base: 0.7, layers: {pose: 1.0, clip: 0.2, gaze: 1.0, head: 1.0, vfx: 1.0}}
+  tender:   {hint: "warm, affectionate",            expression: relaxed,   emotions: [],           energy: low,  base: 0.6, layers: {pose: 1.0, clip: 0.2, gaze: 1.0, head: 1.0, vfx: 1.0}}
+  laughing:     {hint: "laughing, amused",           expression: happy,     emotions: [happy],      energy: high, base: 0.7, layers: {pose: 1.0, clip: 0.2, gaze: 1.0, head: 1.0, vfx: 1.0}}
+  sighing:    {hint: "sighs, resigned",         expression: sad,       emotions: [],           energy: low,  base: 0.5, layers: {pose: 1.0, clip: 0.2, gaze: 1.0, head: 1.0, vfx: 1.0}}
+  excited:  {hint: "excited, thrilled",      expression: happy,     emotions: [],           energy: high, base: 0.8, layers: {pose: 1.0, clip: 0.2, gaze: 1.0, head: 1.0, vfx: 1.0}}
+
+# Aliases the 8B model might write instead (matched case-insensitively)
+aliases:
+  shyness: shy
+  bashful: shy
+  flustered: embarrassed
+  blushing: embarrassed
+  playful: teasing
+  cheeky: teasing
+  surprise: surprised
+  shocked: surprised
+  angry: annoyed
+  irritated: annoyed
+  thinking: thoughtful
+  pensive: thoughtful
+  sadness: sad
+  melancholy: sad
+  confident: proud
+  loving: tender
+  warm: tender
+  affectionate: tender
+  laugh: laughing
+  giggling: laughing
+  sigh: sighing
+  happy: excited
+  thrilled: excited
+
+# --- Server-side liveliness (independent of the LLM) --------------------------
+liveliness:
+  enabled: true
+  every_sentence: true     # untagged sentences get a pose + effects too
+  default_beat: thoughtful # mood when nothing else is known
+  text_patterns: true      # "..." look away, "?" head tilt, "!" bigger gesture, "hm" look up
+  fallback_classifier: true  # no beat from the LLM -> classify by emotion / embedder
+  fallback_max_per_reply: 1  # restraint: the fallback only fires for one sentence
+  embedder_threshold: 0.38
+  max_gap_seconds: 5.5     # never longer than this without ANY movement
+  min_motion_spacing: 1.3  # but also never two motions closer than this
+  max_motions_per_reply: 8
+  micro_motions: [eyes.saccade, eyes.blink.double, head.tilt.left, head.tilt.right, head.nod.small, eyes.look.up_left]
+
+# --- Layers -------------------------------------------------------------------
+layers:
+  always_apply: true         # every beat attempts all available body, gaze, head and VFX assets
+  chars_per_second: 14       # speech-rate estimate (percent -> seconds), audio length is unknown here
+  pose_max_hold_seconds: 45  # after this the pose is released to 'neutral' with the next reply
+  vfx_per_beat: 3          # effects at once: one each from avatar, particle, scene (1 = calmer)
+  vfx_cooldown_seconds: 9
+  vfx_max_per_reply: 2
+  vfx_min_intensity: 0.45
+  history_size: 8            # do not repeat the last N picks per beat+layer
+  escalate_after_repeats: 2  # same beat N times in a row: bigger asset, less VFX
+  anticipation_percent: 3    # gaze/head move slightly BEFORE the body
+
+# --- Logging ------------------------------------------------------------------
+metrics:
+  log_line: true
+  jsonl: logs/beats_metrics.jsonl   # relative to the server folder, '' = off

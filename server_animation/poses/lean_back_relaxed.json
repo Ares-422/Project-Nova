@@ -1,0 +1,17 @@
+{
+  "name": "Lean back (relaxed)",
+  "version": "1.0",
+  "description": "Upper body leaning back",
+  "offsets": {
+    "spine": {
+      "x": -8
+    },
+    "chest": {
+      "x": -8
+    },
+    "head": {
+      "x": 6
+    }
+  },
+  "absolute": {}
+}

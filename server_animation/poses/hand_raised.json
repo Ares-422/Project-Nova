@@ -1,0 +1,39 @@
+{
+  "name": "Hand raised",
+  "version": "1.0",
+  "description": "Right hand raised (question / volunteering)",
+  "offsets": {
+    "head": {
+      "z": -5
+    }
+  },
+  "absolute": {
+    "rightUpperArm": {
+      "x": 0,
+      "y": 10,
+      "z": -85
+    },
+    "rightLowerArm": {
+      "x": 0,
+      "y": 0,
+      "z": -20
+    },
+    "rightHand": {
+      "x": 0,
+      "y": 0,
+      "z": -8
+    },
+    "rightIndexProximal": {
+      "x": 5
+    },
+    "rightMiddleProximal": {
+      "x": 5
+    },
+    "rightRingProximal": {
+      "x": 7
+    },
+    "rightLittleProximal": {
+      "x": 9
+    }
+  }
+}

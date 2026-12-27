@@ -1,0 +1,32 @@
+{
+  "name": "Flex",
+  "version": "1.0",
+  "description": "Both arms flexed",
+  "offsets": {
+    "chest": {
+      "x": -3
+    }
+  },
+  "absolute": {
+    "leftUpperArm": {
+      "x": 0,
+      "y": -20,
+      "z": 0
+    },
+    "leftLowerArm": {
+      "x": 0,
+      "y": 0,
+      "z": 100
+    },
+    "rightUpperArm": {
+      "x": 0,
+      "y": 20,
+      "z": 0
+    },
+    "rightLowerArm": {
+      "x": 0,
+      "y": 0,
+      "z": -100
+    }
+  }
+}

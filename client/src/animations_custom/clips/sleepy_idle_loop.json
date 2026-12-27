@@ -1,0 +1,111 @@
+{
+  "name": "Sleepy idle (loop)",
+  "version": "1.0",
+  "duration": 6,
+  "loop": true,
+  "blendIn": 0.6,
+  "blendOut": 0.6,
+  "channels": {
+    "eyelid.both": [
+      {
+        "t": 0,
+        "v": 0.55,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 2.2,
+        "v": 0.25,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3,
+        "v": 0.1,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.5,
+        "v": 0.55,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 6,
+        "v": 0.55
+      }
+    ],
+    "bone.head.x": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3,
+        "v": 10,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3.4,
+        "v": 2,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 6,
+        "v": 0
+      }
+    ],
+    "bone.chest.x": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 3,
+        "v": 3,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 6,
+        "v": 0
+      }
+    ],
+    "emotion.relaxed": [
+      {
+        "t": 0,
+        "v": 0.6
+      },
+      {
+        "t": 6,
+        "v": 0.6
+      }
+    ],
+    "mouth.aa": [
+      {
+        "t": 0,
+        "v": 0,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 4.2,
+        "v": 0.12,
+        "ease": "easeInOut"
+      },
+      {
+        "t": 5.2,
+        "v": 0
+      }
+    ],
+    "pupil.y": [
+      {
+        "t": 0,
+        "v": -0.3
+      },
+      {
+        "t": 6,
+        "v": -0.3
+      }
+    ]
+  },
+  "blocks": [],
+  "vfx": []
+}

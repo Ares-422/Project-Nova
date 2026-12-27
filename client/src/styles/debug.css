@@ -1,0 +1,1017 @@
+/* src/styles/debug.css - Debug panel (F2): one docked sidebar, hairlines instead of boxes,
+ * grey scale with white as the only accent. All panel styling lives here, not in JavaScript. */
+
+#debug-panel {
+  --d-bg: #0e0f11;
+  --d-rail: #090a0b;
+  --d-field: #16181b;
+  --d-hover: #1c1f23;
+  --d-line: rgba(255, 255, 255, 0.07);
+  --d-line-strong: rgba(255, 255, 255, 0.16);
+  --d-text: #e8eaed;
+  --d-soft: #b4b9c0;
+  --d-muted: #7d838b;
+  --d-ok: #7fbf9a;
+  --d-danger: #e0737c;
+  --d-pad: 16px;
+
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10000;
+  display: flex;
+  width: min(420px, 100vw);
+  background: var(--d-bg);
+  border-right: 1px solid var(--d-line);
+  color: var(--d-text);
+  font: 13px/1.45 var(--font, system-ui, sans-serif);
+  pointer-events: auto;
+  color-scheme: dark;
+}
+/* Each page takes the shape its task needs. */
+#debug-panel[data-page='poses'] {
+  width: min(700px, 100vw);
+}
+#debug-panel[data-page='animations'][data-view='Editor'] {
+  inset: auto 0 0 0;
+  width: 100%;
+  height: min(52vh, 480px);
+  border-right: 0;
+  border-top: 1px solid var(--d-line-strong);
+}
+#debug-panel * {
+  box-sizing: border-box;
+}
+#debug-panel [hidden] {
+  display: none !important;
+}
+
+/* ---------- Rail ---------- */
+.dbg-rail {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 64px;
+  padding: 8px 6px;
+  gap: 2px;
+  background: var(--d-rail);
+  border-right: 1px solid var(--d-line);
+  overflow-y: auto;
+}
+#debug-panel .dbg-rail button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 4px;
+  padding: 8px 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--d-muted);
+  font: 500 10px var(--font, system-ui, sans-serif);
+  cursor: pointer;
+}
+#debug-panel .dbg-rail button:hover {
+  color: var(--d-text);
+}
+#debug-panel .dbg-rail button.active {
+  background: var(--d-hover);
+  color: var(--d-text);
+}
+.dbg-rail svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#debug-panel .dbg-rail .dbg-search {
+  margin-top: auto;
+}
+
+/* ---------- Header, view switcher, body, status bar ---------- */
+.dbg-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.dbg-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  min-height: 52px;
+  padding: 8px 44px 8px var(--d-pad);
+  position: relative;
+  border-bottom: 1px solid var(--d-line);
+}
+.dbg-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.dbg-views {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--d-field);
+}
+.dbg-views:empty {
+  display: none;
+}
+#debug-panel .dbg-viewtab {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--d-muted);
+  font: 500 12px var(--font, system-ui, sans-serif);
+  cursor: pointer;
+}
+#debug-panel .dbg-viewtab.active {
+  background: var(--d-hover);
+  color: var(--d-text);
+  box-shadow: inset 0 0 0 1px var(--d-line);
+}
+#debug-panel .dbg-close {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+}
+.dbg-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--d-line-strong) transparent;
+}
+.dbg-statusbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 8px 0 var(--d-pad);
+  border-top: 1px solid var(--d-line);
+}
+.dbg-stats {
+  margin-right: auto;
+  font: 11px var(--mono, monospace);
+  color: var(--d-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ---------- Blocks ---------- */
+.dbg-block {
+  padding: 4px var(--d-pad) var(--d-pad);
+  border-bottom: 1px solid var(--d-line);
+}
+.dbg-block:last-child {
+  border-bottom: 0;
+}
+.dbg-block > summary {
+  height: 36px;
+  line-height: 36px;
+  font-weight: 500;
+  list-style: none;
+  cursor: default;
+}
+/* A heading that only repeats the page or view name adds nothing. */
+.dbg-view > .dbg-block:only-child > summary {
+  display: none;
+}
+.dbg-view > .dbg-block:only-child {
+  padding-top: 14px;
+}
+.debug-section > select,
+.debug-section > input:not([type='checkbox']):not([type='range']) {
+  margin-bottom: 8px;
+}
+#debug-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ---------- Collapsible groups (timeline, custom path) ---------- */
+.dbg-group > summary,
+.dbg-subsection > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+.dbg-group > summary::after,
+.dbg-subsection > summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-right: 3px;
+  border: solid var(--d-muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+.dbg-group[open] > summary::after,
+.dbg-subsection[open] > summary::after {
+  transform: rotate(45deg);
+}
+.dbg-group {
+  border-top: 1px solid var(--d-line);
+}
+.dbg-group > summary {
+  height: 34px;
+  font-size: 12px;
+  color: var(--d-soft);
+}
+.dbg-group[open] {
+  padding-bottom: 10px;
+}
+
+/* ---------- Pose editor: library | body ---------- */
+.dbg-view[role='tabpanel'] .dbg-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 24px;
+  align-items: start;
+}
+.dbg-columns > .dbg-col {
+  min-width: 0;
+}
+.dbg-columns .dbg-grid.dbg-scroll {
+  grid-template-columns: 1fr;
+  max-height: max(160px, calc(100vh - 390px));
+  gap: 2px;
+}
+.dbg-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 12px 0;
+}
+.dbg-picker svg {
+  width: 108px;
+  flex: 0 0 auto;
+}
+.dbg-picker g {
+  fill: var(--d-field);
+  stroke: var(--d-line-strong);
+  cursor: pointer;
+}
+.dbg-picker g:hover {
+  fill: var(--d-hover);
+}
+.dbg-picker g.active {
+  fill: var(--d-text);
+}
+.dbg-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#debug-panel .dbg-part {
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--d-muted);
+  font: 500 12px var(--font, system-ui, sans-serif);
+  text-align: left;
+  cursor: pointer;
+}
+#debug-panel .dbg-part.active {
+  background: var(--d-hover);
+  color: var(--d-text);
+}
+.dbg-picked .dbg-group > summary {
+  display: none;
+}
+.dbg-picked .dbg-group {
+  padding-top: 8px;
+}
+
+/* ---------- Timeline dock: files | tracks | keyframe ---------- */
+#debug-panel[data-page='animations'][data-view='Editor'] .dbg-body {
+  overflow: hidden;
+}
+.dbg-dock {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 2.4fr) minmax(240px, 1.1fr);
+  height: 100%;
+}
+.dbg-dock > .dbg-col {
+  min-width: 0;
+  overflow-y: auto;
+  padding: 0 12px 12px;
+  scrollbar-width: thin;
+}
+.dbg-dock > .dbg-col + .dbg-col {
+  border-left: 1px solid var(--d-line);
+}
+.dbg-dock .dbg-subsection:first-child {
+  border-top: 0;
+}
+.dbg-dock .dbg-keyframe {
+  margin-top: 10px;
+}
+
+/* ---------- Effect tiles ---------- */
+.dbg-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 6px;
+  max-height: max(180px, calc(100vh - 360px));
+  overflow-y: auto;
+  align-content: start;
+  margin-bottom: 8px;
+  scrollbar-width: thin;
+}
+#debug-panel .dbg-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+  min-height: 62px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--d-field);
+  color: var(--d-text);
+  font: 500 12px/1.3 var(--font, system-ui, sans-serif);
+  text-align: left;
+  cursor: pointer;
+}
+#debug-panel .dbg-tile:hover {
+  border-color: var(--d-line-strong);
+}
+#debug-panel .dbg-tile:active {
+  background: var(--d-text);
+  color: var(--d-bg);
+}
+.dbg-tile > span,
+.dbg-tile > small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dbg-tile > small {
+  font-weight: 400;
+  font-size: 10px;
+  color: var(--d-muted);
+}
+
+/* ---------- Motion blocks as toggle chips ---------- */
+.dbg-view .dbg-block .dbg-grid:has(> .dbg-check) {
+  display: flex;
+  flex-wrap: wrap;
+}
+#debug-panel .dbg-grid > .dbg-check {
+  position: relative;
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--d-line);
+  border-radius: 14px;
+  background: none;
+}
+#debug-panel .dbg-grid > .dbg-check:hover {
+  border-color: var(--d-line-strong);
+  color: var(--d-text);
+}
+#debug-panel .dbg-grid > .dbg-check:has(input:checked) {
+  background: var(--d-text);
+  border-color: var(--d-text);
+  color: var(--d-bg);
+}
+#debug-panel .dbg-grid > .dbg-check:has(input:focus-visible) {
+  outline: 2px solid var(--d-line-strong);
+  outline-offset: 2px;
+}
+#debug-panel .dbg-grid > .dbg-check > input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Command search ---------- */
+.dbg-palette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12vh 16px 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+#debug-panel[data-view='Editor'][data-page='animations'] .dbg-palette {
+  padding-top: 8vh;
+}
+.dbg-palette-box {
+  width: min(460px, 100%);
+  overflow: hidden;
+  border: 1px solid var(--d-line-strong);
+  border-radius: 12px;
+  background: var(--d-bg);
+}
+#debug-panel .dbg-palette-box > input {
+  height: 46px;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--d-line);
+  border-radius: 0;
+  background: none;
+  font-size: 14px;
+}
+.dbg-results {
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 6px;
+}
+#debug-panel .dbg-result {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--d-text);
+  font: 13px var(--font, system-ui, sans-serif);
+  text-align: left;
+  cursor: pointer;
+}
+#debug-panel .dbg-result.active {
+  background: var(--d-hover);
+}
+.dbg-result > small {
+  color: var(--d-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .dbg-view[role='tabpanel'] .dbg-columns {
+    grid-template-columns: 1fr;
+  }
+  #debug-panel[data-page='animations'][data-view='Editor'] {
+    height: 70vh;
+  }
+  #debug-panel[data-page='animations'][data-view='Editor'] .dbg-body {
+    overflow-y: auto;
+  }
+  .dbg-dock {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .dbg-dock > .dbg-col {
+    overflow: visible;
+  }
+  .dbg-dock > .dbg-col + .dbg-col {
+    border-left: 0;
+    border-top: 1px solid var(--d-line);
+  }
+}
+
+/* ---------- Text ---------- */
+.dbg-heading {
+  margin: 16px 0 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--d-muted);
+}
+.dbg-label {
+  font-size: 11px;
+  color: var(--d-muted);
+}
+.dbg-hint {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--d-muted);
+}
+.dbg-file {
+  margin: 6px 0 10px;
+  font: 11px var(--mono, monospace);
+  color: var(--d-muted);
+  overflow-wrap: anywhere;
+}
+.dbg-value {
+  font: 11px var(--mono, monospace);
+  color: var(--d-soft);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.dbg-empty {
+  grid-column: 1 / -1;
+  padding: 4px 0;
+  font-size: 12px;
+  color: var(--d-muted);
+}
+.dbg-status {
+  min-height: 16px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--d-muted);
+  white-space: pre-wrap;
+}
+.dbg-status[data-kind='ok'] {
+  color: var(--d-ok);
+}
+.dbg-status[data-kind='error'] {
+  color: var(--d-danger);
+}
+.dbg-readout {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--d-field);
+  font: 11px var(--mono, monospace);
+  color: var(--d-soft);
+}
+
+/* ---------- Layout ---------- */
+.dbg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.dbg-grid.dbg-wide-gap {
+  gap: 12px 16px;
+  margin-bottom: 14px;
+}
+.dbg-stack {
+  display: grid;
+  gap: 10px;
+}
+.dbg-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.dbg-row > .dbg-btn,
+.dbg-row > select,
+.dbg-row > input:not([type='checkbox']) {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.dbg-row > .dbg-status {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.dbg-row > .dbg-fixed {
+  flex: 0 0 auto;
+}
+.dbg-row > .dbg-push {
+  margin-left: auto;
+}
+.dbg-scroll {
+  max-height: 232px;
+  overflow-y: auto;
+  align-content: start;
+  scrollbar-width: thin;
+  margin-bottom: 4px;
+}
+.dbg-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dbg-content {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 2px;
+}
+.dbg-content > * {
+  margin: 0;
+  min-width: 0;
+}
+.dbg-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dbg-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.dbg-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.dbg-cols-block {
+  grid-template-columns: minmax(0, 1fr) 58px 58px auto;
+}
+.dbg-cols-vfx {
+  grid-template-columns: 82px minmax(0, 1fr) 48px 48px auto;
+}
+.dbg-cols-step {
+  grid-template-columns: minmax(0, 1fr) 64px auto;
+}
+.dbg-span {
+  grid-column: 1 / -1;
+}
+.dbg-column {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* ---------- Controls ---------- */
+#debug-panel input:not([type='range']):not([type='checkbox']):not([type='color']):not([type='file']),
+#debug-panel select,
+#debug-panel textarea {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--d-field);
+  color: var(--d-text);
+  font: 12px var(--font, system-ui, sans-serif);
+  outline: none;
+}
+#debug-panel textarea {
+  height: auto;
+  padding: 8px 9px;
+  margin: 8px 0;
+  resize: vertical;
+  font-family: var(--mono, monospace);
+}
+#debug-panel input:focus,
+#debug-panel select:focus,
+#debug-panel textarea:focus {
+  border-color: var(--d-line-strong);
+}
+#debug-panel input::placeholder,
+#debug-panel textarea::placeholder {
+  color: var(--d-muted);
+}
+.debug-section > select,
+.debug-section > input:not([type='checkbox']):not([type='range']) {
+  margin-bottom: 8px;
+}
+
+#debug-panel button:focus-visible,
+#debug-panel summary:focus-visible,
+#debug-panel input[type='range']:focus-visible,
+#debug-panel input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--d-line-strong);
+  outline-offset: 2px;
+}
+
+#debug-panel .dbg-btn,
+#debug-panel .pose-btn {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--d-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--d-text);
+  font: 500 12px var(--font, system-ui, sans-serif);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease;
+}
+#debug-panel .dbg-btn:hover:not(:disabled),
+#debug-panel .pose-btn:hover {
+  background: var(--d-hover);
+  border-color: var(--d-line-strong);
+}
+#debug-panel .dbg-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.debug-section > .dbg-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+#debug-panel .dbg-btn.primary {
+  background: var(--d-text);
+  border-color: var(--d-text);
+  color: var(--d-bg);
+}
+#debug-panel .dbg-btn.primary:hover:not(:disabled) {
+  background: #fff;
+}
+#debug-panel .dbg-btn.danger {
+  color: var(--d-danger);
+}
+#debug-panel .dbg-btn.quiet {
+  border-color: transparent;
+  color: var(--d-muted);
+}
+#debug-panel .dbg-btn.quiet:hover {
+  color: var(--d-text);
+}
+#debug-panel .dbg-btn.small {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+#debug-panel .dbg-content .dbg-btn {
+  padding: 0 6px;
+}
+
+#debug-panel .pose-btn {
+  text-align: left;
+  color: var(--d-soft);
+  border-color: transparent;
+  background: var(--d-field);
+}
+#debug-panel .pose-btn.active {
+  background: var(--d-hover);
+  border-color: var(--d-text);
+  color: var(--d-text);
+}
+
+#debug-panel .dbg-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--d-muted);
+  font-size: 18px;
+  cursor: pointer;
+}
+#debug-panel .dbg-close:hover {
+  background: var(--d-hover);
+  color: var(--d-text);
+}
+
+#debug-panel input[type='checkbox'] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  flex: 0 0 auto;
+  accent-color: var(--d-text);
+  cursor: pointer;
+}
+#debug-panel input[type='color'] {
+  flex: 1;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--d-line);
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+#debug-panel input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#debug-panel input[type='range']::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--d-line-strong);
+}
+#debug-panel input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--d-text);
+}
+#debug-panel input[type='range']::-moz-range-track {
+  height: 2px;
+  background: var(--d-line-strong);
+}
+#debug-panel input[type='range']::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--d-text);
+}
+#debug-panel input:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Checkbox rows (motion blocks, "Loop") */
+.dbg-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--d-soft);
+  cursor: pointer;
+}
+.dbg-check > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dbg-check.dbg-end {
+  align-self: end;
+  height: 30px;
+}
+
+/* ---------- Slider cards (bones, eyelids, iris, expressions) ---------- */
+.dbg-bone + .dbg-bone {
+  border-top: 1px solid var(--d-line);
+  padding-top: 8px;
+}
+.dbg-bone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dbg-bone-title {
+  font-size: 12px;
+  color: var(--d-soft);
+  text-transform: capitalize;
+}
+.dbg-bone.is-absolute .dbg-bone-title {
+  color: var(--d-text);
+  font-weight: 600;
+}
+.dbg-bone-head .dbg-check {
+  gap: 5px;
+  font-size: 11px;
+  color: var(--d-muted);
+}
+.dbg-slider-row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 10px;
+}
+.dbg-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+/* ---------- Lists (active effects, timeline events) ---------- */
+.dbg-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 30px;
+  border-bottom: 1px solid var(--d-line);
+}
+.dbg-item > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--d-soft);
+}
+
+/* ---------- Timeline ---------- */
+.dbg-subsection {
+  padding: 0;
+  border-bottom: 0;
+  border-top: 1px solid var(--d-line);
+}
+.dbg-subsection > summary {
+  height: 36px;
+  font-size: 12px;
+  color: var(--d-soft);
+}
+.dbg-subsection[open] {
+  padding-bottom: 10px;
+}
+.dbg-track {
+  margin-bottom: 8px;
+}
+.dbg-lane {
+  position: relative;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--d-field);
+  cursor: crosshair;
+}
+.dbg-lane > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.dbg-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--d-danger);
+  pointer-events: none;
+}
+.dbg-key {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4px 0 0 -4px;
+  border: 1px solid var(--d-bg);
+  border-radius: 50%;
+  background: var(--d-soft);
+  cursor: grab;
+  touch-action: none;
+}
+.dbg-key.is-selected {
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--d-line-strong);
+}
+.dbg-keyframe {
+  padding: 10px;
+  border: 1px solid var(--d-line);
+  border-radius: 6px;
+}
+.dbg-time {
+  flex: 0 0 auto;
+  min-width: 76px;
+}
+
+/* ---------- Reopen button ---------- */
+.dbg-reopen {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 10001;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: #121316;
+  color: #8b9097;
+  font: 500 12px var(--font, system-ui, sans-serif);
+  cursor: pointer;
+}
+.dbg-reopen:hover {
+  color: #e8eaed;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.dbg-reopen[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #debug-panel * {
+    transition: none !important;
+  }
+}
+
+.dbg-hint[data-kind='offline'] {
+  color: #d6a24a;
+}
+
+/* ---------- Spacing inside views ---------- */
+.dbg-col > input:not([type='range']):not([type='checkbox']),
+.dbg-tiles + .dbg-empty,
+.dbg-block > div > input[type='search'] {
+  margin-bottom: 8px !important;
+}
+.dbg-dock .dbg-cols-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dbg-dock .dbg-keyframe > .dbg-heading {
+  margin-top: 0;
+}
+#debug-panel .dbg-palette .dbg-palette-box > input[type='text'] {
+  height: 46px;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--d-line);
+  border-radius: 0;
+  background: none;
+  font-size: 14px;
+}
+#debug-panel .dbg-statusbar > .dbg-btn {
+  flex: 0 0 auto;
+}
+@media (max-width: 480px) {
+  .dbg-stats {
+    visibility: hidden;
+    width: 0;
+  }
+}

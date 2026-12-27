@@ -1,0 +1,19 @@
+{
+  "name": "gesture_laughing",
+  "version": "1.0",
+  "description": "Laughing",
+  "AnimationPath": "animations/gesture_laughing.vrma",
+  "tags": ["gesture","happy"],
+  "loop": false,
+  "FacialExpressions": {
+    "happy": 0.8,
+    "surprised": 0.2
+  },
+  "VokalExpressions": {
+    "aa": 0.0,
+    "ee": 0.0,
+    "ih": 0.0,
+    "oh": 0.0,
+    "ou": 0.0
+  }
+}

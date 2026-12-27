@@ -1,0 +1,19 @@
+{
+  "name": "idle_sitting",
+  "version": "1.0",
+  "description": "Idle while sitting",
+  "AnimationPath": "animations/idle_sitting.fbx",
+  "tags": ["idle","calm","sitting"],
+  "loop": true,
+  "FacialExpressions": {
+    "relaxed": 0.8,
+    "neutral": 0.2
+  },
+  "VokalExpressions": {
+    "aa": 0.0,
+    "ee": 0.0,
+    "ih": 0.0,
+    "oh": 0.0,
+    "ou": 0.0
+  }
+}

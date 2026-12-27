@@ -1,0 +1,262 @@
+{
+  "name": "Gilberta-inspired gentle idle (loop)",
+  "version": "1.0",
+  "duration": 12,
+  "loop": true,
+  "blendIn": 0.65,
+  "blendOut": 0.65,
+  "channels": {
+    "bone.head.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 2, "v": 3, "ease": "easeInOut" },
+      { "t": 4, "v": 1, "ease": "easeInOut" },
+      { "t": 6, "v": -2, "ease": "easeInOut" },
+      { "t": 8, "v": -1, "ease": "easeInOut" },
+      { "t": 10, "v": 2, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.head.z": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 2, "v": -4, "ease": "easeInOut" },
+      { "t": 4, "v": -1, "ease": "easeInOut" },
+      { "t": 6, "v": 3, "ease": "easeInOut" },
+      { "t": 8, "v": 1, "ease": "easeInOut" },
+      { "t": 10, "v": -2, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.neck.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 3, "v": 1.5, "ease": "easeInOut" },
+      { "t": 6, "v": 0, "ease": "easeInOut" },
+      { "t": 9, "v": -1, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.chest.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 3, "v": 1.2, "ease": "easeInOut" },
+      { "t": 6, "v": 0, "ease": "easeInOut" },
+      { "t": 9, "v": -0.8, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.rightUpperArm.z": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 3, "v": -8, "ease": "easeInOut" },
+      { "t": 4, "v": -34, "ease": "easeInOut" },
+      { "t": 6, "v": -34, "ease": "easeInOut" },
+      { "t": 7.2, "v": -4, "ease": "easeInOut" },
+      { "t": 10, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.rightLowerArm.z": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 3, "v": 0, "ease": "easeInOut" },
+      { "t": 4, "v": -20, "ease": "easeInOut" },
+      { "t": 6, "v": -20, "ease": "easeInOut" },
+      { "t": 7.2, "v": -2, "ease": "easeInOut" },
+      { "t": 10, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.leftUpperArm.z": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 3, "v": 4, "ease": "easeInOut" },
+      { "t": 4, "v": 12, "ease": "easeInOut" },
+      { "t": 6, "v": 12, "ease": "easeInOut" },
+      { "t": 7.2, "v": 2, "ease": "easeInOut" },
+      { "t": 10, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.leftLowerArm.z": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 3, "v": 0, "ease": "easeInOut" },
+      { "t": 4, "v": 8, "ease": "easeInOut" },
+      { "t": 6, "v": 8, "ease": "easeInOut" },
+      { "t": 7.2, "v": 1, "ease": "easeInOut" },
+      { "t": 10, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.leftHand.z": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 4, "v": -7, "ease": "easeInOut" },
+      { "t": 6, "v": -7, "ease": "easeInOut" },
+      { "t": 8, "v": 2, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.rightHand.z": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 3.5, "v": -6, "ease": "easeInOut" },
+      { "t": 5, "v": -10, "ease": "easeInOut" },
+      { "t": 6, "v": -10, "ease": "easeInOut" },
+      { "t": 7.2, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.rightIndexProximal.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 4, "v": 12, "ease": "easeInOut" },
+      { "t": 6, "v": 12, "ease": "easeInOut" },
+      { "t": 8, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.rightIndexIntermediate.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 4, "v": 18, "ease": "easeInOut" },
+      { "t": 6, "v": 18, "ease": "easeInOut" },
+      { "t": 8, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.rightIndexDistal.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 4, "v": 10, "ease": "easeInOut" },
+      { "t": 6, "v": 10, "ease": "easeInOut" },
+      { "t": 8, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.rightMiddleProximal.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 4, "v": 14, "ease": "easeInOut" },
+      { "t": 6, "v": 14, "ease": "easeInOut" },
+      { "t": 8, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.rightMiddleIntermediate.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 4, "v": 21, "ease": "easeInOut" },
+      { "t": 6, "v": 21, "ease": "easeInOut" },
+      { "t": 8, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.rightMiddleDistal.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 4, "v": 12, "ease": "easeInOut" },
+      { "t": 6, "v": 12, "ease": "easeInOut" },
+      { "t": 8, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.rightRingProximal.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 4, "v": 15, "ease": "easeInOut" },
+      { "t": 6, "v": 15, "ease": "easeInOut" },
+      { "t": 8, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.rightRingIntermediate.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 4, "v": 22, "ease": "easeInOut" },
+      { "t": 6, "v": 22, "ease": "easeInOut" },
+      { "t": 8, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.rightRingDistal.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 4, "v": 12, "ease": "easeInOut" },
+      { "t": 6, "v": 12, "ease": "easeInOut" },
+      { "t": 8, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.rightLittleProximal.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 4, "v": 12, "ease": "easeInOut" },
+      { "t": 6, "v": 12, "ease": "easeInOut" },
+      { "t": 8, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "bone.rightLittleIntermediate.x": [
+      { "t": 0, "v": 18, "ease": "easeInOut" },
+      { "t": 4, "v": 25, "ease": "easeInOut" },
+      { "t": 6, "v": 25, "ease": "easeInOut" },
+      { "t": 8, "v": 18, "ease": "easeInOut" },
+      { "t": 12, "v": 18 }
+    ],
+    "bone.rightLittleDistal.x": [
+      { "t": 0, "v": 10, "ease": "easeInOut" },
+      { "t": 4, "v": 15, "ease": "easeInOut" },
+      { "t": 6, "v": 15, "ease": "easeInOut" },
+      { "t": 8, "v": 10, "ease": "easeInOut" },
+      { "t": 12, "v": 10 }
+    ],
+    "bone.rightThumbProximal.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 4, "v": 18, "ease": "easeInOut" },
+      { "t": 6, "v": 18, "ease": "easeInOut" },
+      { "t": 8, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "eyelid.both": [
+      { "t": 0, "v": 1, "ease": "easeInOut" },
+      { "t": 2.8, "v": 1, "ease": "easeInOut" },
+      { "t": 3, "v": 0.05, "ease": "hold" },
+      { "t": 3.12, "v": 1, "ease": "easeOut" },
+      { "t": 7.8, "v": 1, "ease": "easeInOut" },
+      { "t": 8, "v": 0.05, "ease": "hold" },
+      { "t": 8.12, "v": 1, "ease": "easeOut" },
+      { "t": 11.6, "v": 1, "ease": "easeInOut" },
+      { "t": 11.8, "v": 0.05, "ease": "hold" },
+      { "t": 11.92, "v": 1, "ease": "easeOut" },
+      { "t": 12, "v": 1 }
+    ],
+    "emotion.happy": [
+      { "t": 0, "v": 0.28, "ease": "easeInOut" },
+      { "t": 2.5, "v": 0.4, "ease": "easeInOut" },
+      { "t": 3.2, "v": 0.68, "ease": "easeInOut" },
+      { "t": 5.5, "v": 0.65, "ease": "easeInOut" },
+      { "t": 7, "v": 0.42, "ease": "easeInOut" },
+      { "t": 9.5, "v": 0.52, "ease": "easeInOut" },
+      { "t": 12, "v": 0.28 }
+    ],
+    "pupil.x": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 2.6, "v": 0.12, "ease": "easeInOut" },
+      { "t": 3.2, "v": 0, "ease": "easeInOut" },
+      { "t": 6, "v": -0.16, "ease": "easeInOut" },
+      { "t": 7.2, "v": 0, "ease": "easeInOut" },
+      { "t": 10, "v": 0.1, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "pupil.y": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 3.2, "v": -0.08, "ease": "easeInOut" },
+      { "t": 6, "v": 0.08, "ease": "easeInOut" },
+      { "t": 9, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "mouth.aa": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 3, "v": 0.08, "ease": "easeInOut" },
+      { "t": 4, "v": 0.04, "ease": "easeInOut" },
+      { "t": 5.5, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "mouth.ih": [
+      { "t": 0, "v": 0.04, "ease": "easeInOut" },
+      { "t": 3, "v": 0.12, "ease": "easeInOut" },
+      { "t": 5, "v": 0.08, "ease": "easeInOut" },
+      { "t": 7, "v": 0.03, "ease": "easeInOut" },
+      { "t": 10, "v": 0.08, "ease": "easeInOut" },
+      { "t": 12, "v": 0.04 }
+    ],
+    "mouth.ou": [
+      { "t": 3.6, "v": 0, "ease": "easeInOut" },
+      { "t": 4.2, "v": 0.05, "ease": "easeInOut" },
+      { "t": 5, "v": 0, "ease": "easeInOut" },
+      { "t": 9, "v": 0, "ease": "easeInOut" },
+      { "t": 9.8, "v": 0.04, "ease": "easeInOut" },
+      { "t": 10.6, "v": 0, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "hair.windX": [
+      { "t": 0, "v": 0, "ease": "easeInOut" },
+      { "t": 3, "v": 0.12, "ease": "easeInOut" },
+      { "t": 6, "v": -0.1, "ease": "easeInOut" },
+      { "t": 9, "v": 0.08, "ease": "easeInOut" },
+      { "t": 12, "v": 0 }
+    ],
+    "hair.loose": [
+      { "t": 0, "v": 0.12, "ease": "easeInOut" },
+      { "t": 3, "v": 0.22, "ease": "easeInOut" },
+      { "t": 6, "v": 0.18, "ease": "easeInOut" },
+      { "t": 9, "v": 0.22, "ease": "easeInOut" },
+      { "t": 12, "v": 0.12 }
+    ]
+  },
+  "blocks": [],
+  "vfx": []
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Look down",
+  "version": "1.0",
+  "description": "Head and neck tilted down",
+  "offsets": {
+    "head": {
+      "x": 22
+    },
+    "neck": {
+      "x": 8
+    }
+  },
+  "absolute": {}
+}

@@ -1,0 +1,245 @@
+# =============================================================================
+# asset_registry.yaml - ONE shared registry for everything the front end can do
+# (beat mode). The LLM never sees this file; the choreographer picks from it.
+#
+# Fields per asset
+#   kind       pose | clip | sequence | motion | vfx
+#   id / name  pose: id of server_animation/poses/<id>.json
+#              motion: block name from MotionBlockController CATALOG
+#              clip / sequence: DISPLAY NAME (as shown in the Animations tab)
+#              vfx: either `id` (exact catalog id) or `match` (keywords; every catalog
+#                   entry of `system` whose id/label/description contains one of them
+#                   is a candidate -> variants for free, no need to know all ids)
+#   system     vfx only: scene | particle | avatar
+#   beats      beats this asset can serve
+#   intensity  [min, max] 0..1 - the asset is used when the beat intensity is inside
+#   energy     low | mid | high
+#   duration   seconds the asset takes (motion: how long it is switched on; pose: omit = hold)
+#   layer      pose/clip -> body, motion -> gaze | head, vfx -> fx
+#
+# Assets that do not exist on the machine are skipped at runtime (WARNING once).
+# Check with:  python scripts/maintenance/beat_simulator.py --validate
+# =============================================================================
+assets:
+  # ---------------------------------------------------------------- poses (body, held)
+  # speaking postures (every beat picks one while talking)
+  - {kind: pose, id: talk_relaxed,          beats: [thoughtful, sad, tender, sighing], intensity: [0.0, 1.0], energy: low}
+  - {kind: pose, id: talk_weight_left,      beats: [sighing, sad, shy, thoughtful], intensity: [0.0, 1.0], energy: low}
+  - {kind: pose, id: talk_weight_right,     beats: [teasing, sighing, thoughtful], intensity: [0.0, 1.0], energy: low}
+  - {kind: pose, id: talk_open_right,       beats: [thoughtful, teasing, proud], intensity: [0.0, 1.0], energy: mid}
+  - {kind: pose, id: talk_open_left,        beats: [thoughtful, tender, proud], intensity: [0.0, 1.0], energy: mid}
+  - {kind: pose, id: talk_open_both,        beats: [excited, surprised, thoughtful, proud], intensity: [0.0, 1.0], energy: mid}
+  - {kind: pose, id: talk_lively_right,     beats: [excited, laughing, teasing, surprised], intensity: [0.0, 1.0], energy: high}
+  - {kind: pose, id: talk_lively_left,      beats: [excited, laughing, proud], intensity: [0.0, 1.0], energy: high}
+  - {kind: pose, id: talk_lively_both,      beats: [excited, surprised, laughing], intensity: [0.0, 1.0], energy: high}
+  - {kind: pose, id: talk_wide_both,        beats: [excited, proud, surprised], intensity: [0.0, 1.0], energy: high}
+  - {kind: pose, id: talk_wide_right,       beats: [proud, teasing, sighing], intensity: [0.0, 1.0], energy: mid}
+  - {kind: pose, id: talk_heartfelt,        beats: [tender, sad, shy, embarrassed], intensity: [0.0, 1.0], energy: low}
+  - {kind: pose, id: talk_heartfelt_open,   beats: [tender, excited, embarrassed], intensity: [0.0, 1.0], energy: mid}
+  - {kind: pose, id: talk_explain,          beats: [thoughtful, annoyed, proud], intensity: [0.0, 1.0], energy: mid}
+  - {kind: pose, id: talk_explain_both,     beats: [thoughtful, annoyed, excited], intensity: [0.0, 1.0], energy: mid}
+  - {kind: pose, id: talk_hands_front,      beats: [shy, embarrassed, tender, sad], intensity: [0.0, 1.0], energy: low}
+  - {kind: pose, id: talk_timid,            beats: [shy, embarrassed], intensity: [0.0, 1.0], energy: low}
+  - {kind: pose, id: talk_lean_in,          beats: [teasing, surprised, tender, laughing], intensity: [0.0, 1.0], energy: mid}
+  - {kind: pose, id: talk_lean_back,        beats: [laughing, annoyed, teasing, proud], intensity: [0.0, 1.0], energy: mid}
+  - {kind: pose, id: talk_turned_away,      beats: [annoyed, shy, embarrassed, sighing], intensity: [0.0, 1.0], energy: low}
+  - {kind: pose, id: talk_downcast,         beats: [sad, sighing], intensity: [0.0, 1.0], energy: low}
+  - {kind: pose, id: talk_upright,          beats: [proud, annoyed], intensity: [0.0, 1.0], energy: mid}
+  - {kind: pose, id: talk_curious,          beats: [thoughtful, surprised, teasing], intensity: [0.0, 1.0], energy: mid}
+  - {kind: pose, id: talk_cheerful,         beats: [laughing, excited, tender], intensity: [0.0, 1.0], energy: high}
+  - {kind: pose, id: beat_teasing,              beats: [teasing],              intensity: [0.0, 1.0], energy: mid}
+  - {kind: pose, id: beat_thoughtful,           beats: [thoughtful],           intensity: [0.0, 1.0], energy: low}
+  - {kind: pose, id: beat_proud,                beats: [proud],                intensity: [0.0, 1.0], energy: mid}
+  - {kind: pose, id: beat_tender,               beats: [tender],               intensity: [0.0, 1.0], energy: low}
+  - {kind: pose, id: beat_sighing,              beats: [sighing],              intensity: [0.0, 1.0], energy: low}
+  - {kind: pose, id: shy,                  beats: [shy, embarrassed],            intensity: [0.0, 0.7], energy: low}
+  - {kind: pose, id: hands_behind_back,    beats: [shy, embarrassed, teasing],   intensity: [0.0, 0.8], energy: low}
+  - {kind: pose, id: hands_clasped,        beats: [shy, tender],           intensity: [0.0, 0.7], energy: low}
+  - {kind: pose, id: hands_together_please,beats: [embarrassed, tender],               intensity: [0.3, 1.0], energy: mid}
+  - {kind: pose, id: hands_on_cheeks,      beats: [embarrassed, surprised],            intensity: [0.5, 1.0], energy: mid}
+  - {kind: pose, id: look_down,            beats: [shy, sad, embarrassed],   intensity: [0.0, 0.8], energy: low}
+  - {kind: pose, id: hand_on_hip_left,     beats: [teasing, annoyed, proud],          intensity: [0.3, 1.0], energy: mid}
+  - {kind: pose, id: hand_on_hip_right,    beats: [teasing, annoyed, proud],          intensity: [0.3, 1.0], energy: mid}
+  - {kind: pose, id: hands_on_hips,        beats: [proud, annoyed],                   intensity: [0.5, 1.0], energy: high}
+  - {kind: pose, id: arms_crossed,         beats: [annoyed, teasing],                 intensity: [0.3, 1.0], energy: mid}
+  - {kind: pose, id: lean_forward_curious, beats: [thoughtful, surprised, teasing], intensity: [0.3, 1.0], energy: mid}
+  - {kind: pose, id: lean_back_relaxed,    beats: [laughing, proud, teasing],          intensity: [0.2, 0.9], energy: mid}
+  - {kind: pose, id: thinking,             beats: [thoughtful],                     intensity: [0.0, 1.0], energy: low}
+  - {kind: pose, id: look_up,              beats: [thoughtful],                     intensity: [0.0, 0.7], energy: low}
+  - {kind: pose, id: head_tilt_left,       beats: [thoughtful, teasing, tender], intensity: [0.0, 0.8], energy: low}
+  - {kind: pose, id: head_tilt_right,      beats: [thoughtful, teasing, tender], intensity: [0.0, 0.8], energy: low}
+  - {kind: pose, id: tired_slouched,       beats: [sad, sighing],                intensity: [0.3, 1.0], energy: low}
+  - {kind: pose, id: shrug,                beats: [annoyed, sighing, thoughtful],  intensity: [0.2, 0.9], energy: mid}
+  - {kind: pose, id: hand_on_chest,        beats: [tender, proud, sad],        intensity: [0.3, 1.0], energy: low}
+  - {kind: pose, id: arms_open_hug,        beats: [tender, excited],            intensity: [0.6, 1.0], energy: high}
+  - {kind: pose, id: proud_chest_out,      beats: [proud],                            intensity: [0.4, 1.0], energy: high}
+  - {kind: pose, id: cheer_both_arms_up,   beats: [excited, laughing],              intensity: [0.7, 1.0], energy: high}
+  - {kind: pose, id: hand_raised,          beats: [surprised, excited],          intensity: [0.4, 1.0], energy: mid}
+  - {kind: pose, id: neutral,              beats: [],                                 intensity: [0.0, 1.0], energy: low}
+
+  # ---------------------------------------------------------------- custom clips / sequences (body, leads instead of a pose)
+  - {kind: clip,     name: "Shy glance away",       beats: [shy, embarrassed],        intensity: [0.0, 0.8], energy: low,  duration: 2.5}
+  - {kind: clip,     name: "Shock, then composure", beats: [surprised],                  intensity: [0.5, 1.0], energy: high, duration: 3.0}
+  - {kind: clip,     name: "Smug smile",            beats: [teasing, proud],               intensity: [0.2, 1.0], energy: mid,  duration: 2.5}
+  - {kind: clip,     name: "Head toss, wobbly eyes",beats: [annoyed, teasing, laughing],    intensity: [0.4, 1.0], energy: mid,  duration: 2.5}
+  - {kind: clip,     name: "Curious look-around",   beats: [thoughtful, surprised],    intensity: [0.0, 0.8], energy: low,  duration: 3.5}
+  - {kind: sequence, name: "Look, shock, shy",      beats: [surprised, embarrassed],        intensity: [0.6, 1.0], energy: high, duration: 5.0}
+
+  # ---------------------------------------------------------------- motion blocks: gaze layer
+  - {kind: motion, id: eyes.blink,         layer: gaze, beats: [tender, thoughtful, sad, sighing], intensity: [0.0, 1.0], energy: low, duration: 0.3}
+  - {kind: motion, id: eyes.blink.double,  layer: gaze, beats: [teasing, embarrassed, tender], intensity: [0.0, 1.0], energy: low, duration: 0.6}
+  - {kind: motion, id: eyes.blink.long,    layer: gaze, beats: [tender, sighing, sad], intensity: [0.0, 1.0], energy: low, duration: 0.9}
+  - {kind: motion, id: eyes.close,         layer: gaze, beats: [tender, sad, sighing], intensity: [0.0, 1.0], energy: low, duration: 1.2}
+  - {kind: motion, id: eyes.open,          layer: gaze, beats: [surprised, excited, proud], intensity: [0.0, 1.0], energy: high, duration: 0.8}
+  - {kind: motion, id: eyes.squint,        layer: gaze, beats: [annoyed, teasing], intensity: [0.2, 1.0], energy: mid, duration: 1.5}
+  - {kind: motion, id: eyes.widen,         layer: gaze, beats: [surprised, excited], intensity: [0.3, 1.0], energy: high, duration: 1.2}
+  - {kind: motion, id: eyes.roll,          layer: gaze, beats: [annoyed], intensity: [0.3, 1.0], energy: mid, duration: 1.4}
+  - {kind: motion, id: eyes.roll.left,     layer: gaze, beats: [annoyed, teasing], intensity: [0.3, 1.0], energy: mid, duration: 1.4}
+  - {kind: motion, id: eyes.roll.right,    layer: gaze, beats: [annoyed, teasing], intensity: [0.3, 1.0], energy: mid, duration: 1.4}
+  - {kind: motion, id: eyes.look.left,     layer: gaze, beats: [shy, thoughtful, teasing, annoyed], intensity: [0.0, 1.0], energy: low, duration: 1.6}
+  - {kind: motion, id: eyes.look.right,    layer: gaze, beats: [shy, thoughtful, teasing, proud], intensity: [0.0, 1.0], energy: low, duration: 1.6}
+  - {kind: motion, id: eyes.look.up,       layer: gaze, beats: [thoughtful, surprised, excited], intensity: [0.0, 1.0], energy: low, duration: 1.8}
+  - {kind: motion, id: eyes.look.down,     layer: gaze, beats: [sad, shy, embarrassed, sighing], intensity: [0.0, 1.0], energy: low, duration: 1.8}
+  - {kind: motion, id: eyes.look.up_left,  layer: gaze, beats: [thoughtful], intensity: [0.0, 1.0], energy: low, duration: 1.8}
+  - {kind: motion, id: eyes.look.up_right, layer: gaze, beats: [thoughtful, excited], intensity: [0.0, 1.0], energy: low, duration: 1.8}
+  - {kind: motion, id: eyes.look.down_left,layer: gaze, beats: [sad, shy, thoughtful], intensity: [0.0, 1.0], energy: low, duration: 1.8}
+  - {kind: motion, id: eyes.look.down_right,layer: gaze,beats: [sad, embarrassed, thoughtful], intensity: [0.0, 1.0], energy: low, duration: 1.8}
+  - {kind: motion, id: eyes.look.center,   layer: gaze, beats: [tender, proud, thoughtful, surprised], intensity: [0.0, 1.0], energy: mid, duration: 1.0}
+  - {kind: motion, id: eyes.look_away,     layer: gaze, beats: [shy, embarrassed, annoyed, sad], intensity: [0.0, 1.0], energy: low, duration: 1.6}
+  - {kind: motion, id: eyes.look_at_user,  layer: gaze, beats: [teasing, tender, proud, laughing, excited], intensity: [0.0, 1.0], energy: mid, duration: 2.0}
+  - {kind: motion, id: eyes.look_at_hand,  layer: gaze, beats: [shy, embarrassed, thoughtful], intensity: [0.0, 1.0], energy: low, duration: 1.8}
+  - {kind: motion, id: eyes.look_at_ground,layer: gaze,beats: [shy, sad, embarrassed, sighing], intensity: [0.0, 1.0], energy: low, duration: 1.8}
+  - {kind: motion, id: eyes.look_at_screen,layer: gaze,beats: [thoughtful, surprised, proud], intensity: [0.0, 1.0], energy: mid, duration: 1.8}
+  - {kind: motion, id: eyes.avoid_gaze,    layer: gaze, beats: [shy, embarrassed], intensity: [0.3, 1.0], energy: low, duration: 1.8}
+  - {kind: motion, id: eyes.gaze_shift,    layer: gaze, beats: [thoughtful, shy, teasing, tender], intensity: [0.0, 1.0], energy: mid, duration: 1.2}
+  - {kind: motion, id: eyes.gaze_flick,    layer: gaze, beats: [surprised, embarrassed, teasing], intensity: [0.0, 1.0], energy: mid, duration: 0.8}
+  - {kind: motion, id: eyes.saccade,       layer: gaze, beats: [thoughtful, surprised], intensity: [0.0, 1.0], energy: low, duration: 1.0}
+  - {kind: motion, id: eyes.return_gaze,   layer: gaze, beats: [tender, teasing, thoughtful, proud], intensity: [0.0, 1.0], energy: mid, duration: 1.2}
+
+  # ---------------------------------------------------------------- motion blocks: head layer
+  - {kind: motion, id: head.tilt.left,     layer: head, beats: [teasing, tender, thoughtful, embarrassed], intensity: [0.0, 1.0], energy: low, duration: 2.0}
+  - {kind: motion, id: head.tilt.right,    layer: head, beats: [teasing, tender, thoughtful, embarrassed], intensity: [0.0, 1.0], energy: low, duration: 2.0}
+  - {kind: motion, id: head.tilt.center,   layer: head, beats: [thoughtful, tender, proud], intensity: [0.0, 1.0], energy: mid, duration: 1.2}
+  - {kind: motion, id: head.nod,           layer: head, beats: [tender, proud, thoughtful, excited], intensity: [0.0, 1.0], energy: mid, duration: 1.2}
+  - {kind: motion, id: head.nod.small,     layer: head, beats: [tender, proud, thoughtful], intensity: [0.0, 0.7], energy: low, duration: 1.0}
+  - {kind: motion, id: head.nod.deep,      layer: head, beats: [proud, thoughtful, annoyed], intensity: [0.5, 1.0], energy: mid, duration: 1.5}
+  - {kind: motion, id: head.nod.double,    layer: head, beats: [laughing, excited, proud], intensity: [0.5, 1.0], energy: high, duration: 1.2}
+  - {kind: motion, id: head.shake,         layer: head, beats: [annoyed, sad, sighing], intensity: [0.3, 1.0], energy: mid, duration: 1.4}
+  - {kind: motion, id: head.shake.small,   layer: head, beats: [sad, annoyed, sighing], intensity: [0.0, 0.8], energy: low, duration: 1.2}
+  - {kind: motion, id: head.shake.strong,  layer: head, beats: [annoyed], intensity: [0.7, 1.0], energy: high, duration: 1.2}
+  - {kind: motion, id: head.turn.left,     layer: head, beats: [annoyed, shy, embarrassed], intensity: [0.2, 1.0], energy: mid, duration: 1.6}
+  - {kind: motion, id: head.turn.right,    layer: head, beats: [annoyed, shy, embarrassed], intensity: [0.2, 1.0], energy: mid, duration: 1.6}
+  - {kind: motion, id: head.turn.center,   layer: head, beats: [tender, thoughtful, proud], intensity: [0.0, 1.0], energy: mid, duration: 1.2}
+  - {kind: motion, id: head.look_up,       layer: head, beats: [thoughtful, surprised, excited], intensity: [0.0, 1.0], energy: mid, duration: 1.8}
+  - {kind: motion, id: head.look_down,     layer: head, beats: [sad, shy, embarrassed, sighing], intensity: [0.3, 1.0], energy: low, duration: 2.0}
+  - {kind: motion, id: head.lean_forward,  layer: head, beats: [thoughtful, teasing, tender], intensity: [0.3, 1.0], energy: mid, duration: 1.8}
+  - {kind: motion, id: head.lean_back,     layer: head, beats: [surprised, laughing, teasing], intensity: [0.3, 1.0], energy: mid, duration: 1.5}
+  - {kind: motion, id: head.pull_back,     layer: head, beats: [surprised, shy], intensity: [0.4, 1.0], energy: high, duration: 1.2}
+  - {kind: motion, id: head.dip,           layer: head, beats: [shy, embarrassed, sad, sighing], intensity: [0.0, 1.0], energy: low, duration: 1.6}
+  - {kind: motion, id: head.raise,         layer: head, beats: [proud, excited, surprised], intensity: [0.3, 1.0], energy: mid, duration: 1.8}
+
+  # ---------------------------------------------------------------- VFX (fx layer, max 1 per beat)
+  # `match` = keywords against the catalog ids (client/vfx/<system>/catalog.json), so one line gives many
+  # variants. Use `id:` for one exact effect instead. `exclude` removes unwanted hits.
+  # Check what each line resolves to:  python scripts/maintenance/beat_simulator.py --validate --real
+  # ---- avatar (effects on / around the character)
+  - {kind: vfx, system: avatar, match: [blush, face_red],                        beats: [embarrassed, tender, shy],        intensity: [0.3, 1.0], energy: low,  duration: 3}
+  - {kind: vfx, system: avatar, match: [sweat, awkward, shiver],                 beats: [shy, embarrassed, surprised],     intensity: [0.3, 1.0], energy: low,  duration: 3}
+  - {kind: vfx, system: avatar, match: [shock_, startle, interrobang, mind_blown], beats: [surprised],                    intensity: [0.5, 1.0], energy: high, duration: 2}
+  - {kind: vfx, system: avatar, match: [annoyed, angry, steam, glare, overheat], beats: [annoyed],                         intensity: [0.4, 1.0], energy: mid,  duration: 3}
+  - {kind: vfx, system: avatar, match: [sly_glint, tehe, heh_, kiss_mark],       beats: [teasing],                         intensity: [0.3, 1.0], energy: mid,  duration: 2}
+  - {kind: vfx, system: avatar, match: [laugh_marks, music_notes, whistle],      beats: [laughing, excited],               intensity: [0.4, 1.0], energy: high, duration: 3}
+  - {kind: vfx, system: avatar, match: [heart, doki, rose, love_letter],         beats: [tender, embarrassed],              intensity: [0.4, 1.0], energy: mid,  duration: 3, exclude: [broken, mended]}
+  - {kind: vfx, system: avatar, match: [triumph, victory, kira_star, cheer_],    beats: [proud, excited],                  intensity: [0.5, 1.0], energy: high, duration: 3}
+  - {kind: vfx, system: avatar, match: [kirakira, star_pupils, emphasis, drumroll], beats: [excited],                      intensity: [0.6, 1.0], energy: high, duration: 3}
+  - {kind: vfx, system: avatar, match: [tear, gloom, despair, wilting, broken-heart], beats: [sad],                        intensity: [0.4, 1.0], energy: low,  duration: 4}
+  - {kind: vfx, system: avatar, match: [sigh_puff, yawn],                        beats: [sighing],                         intensity: [0.2, 1.0], energy: low,  duration: 3}
+  - {kind: vfx, system: avatar, match: [question_mark, idea_bulb, magnifier, calculating], beats: [thoughtful],            intensity: [0.3, 1.0], energy: low,  duration: 3, exclude: [fingertip]}
+  # ---- particle (3D particle effects around the avatar)
+  - {kind: vfx, system: particle, match: [heart-burst, hearts-v1, sparkle-hearts, kiss-lips, love-letter, rose-bloom, petal], beats: [tender, embarrassed], intensity: [0.4, 1.0], energy: mid, duration: 4}
+  - {kind: vfx, system: particle, match: [confetti, cheer-streamers, star-burst, ta-da, musical, clap-sparks], beats: [laughing, excited], intensity: [0.5, 1.0], energy: high, duration: 4}
+  - {kind: vfx, system: particle, match: [golden-aura, halo-rays, ta-da, shooting-stars], beats: [proud],                   intensity: [0.5, 1.0], energy: high, duration: 4}
+  - {kind: vfx, system: particle, match: [rain-cloud, gloom-wisps, cold-breeze, drifting-leaves], beats: [sad, sighing],  intensity: [0.4, 1.0], energy: low,  duration: 5}
+  - {kind: vfx, system: particle, match: [fume-puffs, rage-embers, overheat-steam, rage-aura], beats: [annoyed],           intensity: [0.5, 1.0], energy: high, duration: 4}
+  - {kind: vfx, system: particle, match: [fright-jolt, electric-crackle, dizzy-stars, question-orbit], beats: [surprised], intensity: [0.5, 1.0], energy: high, duration: 3}
+  - {kind: vfx, system: particle, match: [sweat-spray, fireflies],               beats: [shy, embarrassed],                 intensity: [0.4, 1.0], energy: low,  duration: 4}
+  - {kind: vfx, system: particle, match: [question-orbit, fireflies, twinkle-shimmer], beats: [thoughtful],                 intensity: [0.4, 1.0], energy: low,  duration: 4}
+  - {kind: vfx, system: particle, match: [sparkle-bubbles, shoujo-sparkle, twinkle-shimmer], beats: [teasing],             intensity: [0.4, 1.0], energy: mid,  duration: 3}
+  # ---- scene (backdrop / mood of the whole scene)
+  - {kind: vfx, system: scene, match: [embarrassment, nervousness],              beats: [embarrassed, shy],                intensity: [0.5, 1.0], energy: low,  duration: 5, exclude: [backdrop]}
+  - {kind: vfx, system: scene, match: [caring, love, gratitude, admiration],     beats: [tender, teasing],                 intensity: [0.5, 1.0], energy: low,  duration: 5, exclude: [backdrop]}
+  - {kind: vfx, system: scene, match: [sadness, grief, disappointment, remorse], beats: [sad, sighing],                    intensity: [0.5, 1.0], energy: low,  duration: 5, exclude: [backdrop]}
+  - {kind: vfx, system: scene, match: [annoyance, anger, disapproval],           beats: [annoyed],                         intensity: [0.5, 1.0], energy: mid,  duration: 4, exclude: [backdrop]}
+  - {kind: vfx, system: scene, match: [excitement, joy, optimism],               beats: [excited, laughing],               intensity: [0.6, 1.0], energy: high, duration: 4, exclude: [backdrop]}
+  - {kind: vfx, system: scene, match: [amusement],                               beats: [laughing, teasing],               intensity: [0.5, 1.0], energy: mid,  duration: 4, exclude: [backdrop]}
+  - {kind: vfx, system: scene, match: [confidence, respect],                     beats: [proud],                            intensity: [0.5, 1.0], energy: mid,  duration: 4, exclude: [backdrop]}
+  - {kind: vfx, system: scene, match: [curiosity, confusion],                    beats: [thoughtful, surprised],            intensity: [0.5, 1.0], energy: low,  duration: 4, exclude: [backdrop]}
+
+  # ---- further single effects (one line per id, edit the beats as you like)
+  - {kind: vfx, system: scene, id: light-streak, beats: [teasing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: scene, id: scene-vfx-emotion-desire, beats: [teasing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: scene, id: scene-vfx-emotion-desire-b, beats: [teasing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: scene, id: dark, beats: [annoyed], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: scene, id: scene-vfx-emotion-disgust, beats: [annoyed], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: scene, id: scene-vfx-emotion-disgust-b, beats: [annoyed], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: scene, id: scene-vfx-emotion-fear, beats: [surprised], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: scene, id: scene-vfx-emotion-fear-b, beats: [surprised], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: scene, id: awkward-silence, beats: [embarrassed], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: particle, id: aroma-ribbons, beats: [tender], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: particle, id: butterfly-flutter, beats: [tender], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: particle, id: flower-pop, beats: [tender, laughing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: particle, id: heart-fireworks, beats: [tender, excited], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: particle, id: fireworks-show, beats: [excited, laughing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: particle, id: golden-willow, beats: [excited, proud], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: particle, id: energy-wave-charge, beats: [excited, proud], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: particle, id: buzzing-flies, beats: [annoyed], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: particle, id: stink-miasma, beats: [annoyed], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: particle, id: spit-spray-mist, beats: [teasing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: particle, id: poof-smoke, beats: [teasing, surprised], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: particle, id: snow-crystal-flurry, beats: [sad, sighing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: ahoge_curl, beats: [teasing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: bleh_lettering_head, beats: [teasing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: little-devil-horns, beats: [teasing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: twitching-cat-ears, beats: [teasing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: suspicious-side-eye, beats: [teasing, annoyed], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: finger_gun_spark, beats: [teasing, proud], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: mouth_w, beats: [teasing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: mouth_hover_w, beats: [teasing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: menace_aura, beats: [annoyed], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: rawr_lettering_chest, beats: [annoyed], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: ticking-fuse, beats: [annoyed], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: stomp_dust, beats: [annoyed], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: shake_lines, beats: [annoyed, shy], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: stink_lines, beats: [annoyed], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: skunk_cloud, beats: [annoyed], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: burning-resolve-eyes, beats: [excited, proud], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: glowstick, beats: [excited], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: happy_flowers, beats: [excited, laughing, tender], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: delicious_sparkle, beats: [excited], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: money-eyes, beats: [excited, proud], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: craving_drool, beats: [excited], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: star3, beats: [excited], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: paw_prints, beats: [laughing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: cupid_arrow_stuck, beats: [tender], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: mended-heart, beats: [tender], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: stomach_butterflies, beats: [tender, shy], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: eye_confused_swirl, beats: [embarrassed, surprised], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: petrified_cracks, beats: [embarrassed, surprised], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: pale_blue_shade, beats: [embarrassed, sad], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: blank-dot-eyes, beats: [surprised], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: knockout-x-eyes, beats: [surprised], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: dizzy_birds, beats: [surprised], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: impact_burst, beats: [surprised], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: gray-silhouette, beats: [sad], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: hitodama_flames, beats: [sad], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: soul_wisp, beats: [sad, sighing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: sorry_lettering, beats: [sad], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: guilt_arrow, beats: [sad], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: sniff_lines, beats: [sad], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: passing_crow, beats: [sighing, thoughtful], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: zzz, beats: [sighing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: puff, beats: [sighing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: snot_bubble, beats: [sighing], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: idea_bulb_fingertip, beats: [thoughtful], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: smartphone, beats: [thoughtful], intensity: [0.0, 1.0], energy: mid, duration: 3}
+  - {kind: vfx, system: avatar, id: scratch_ticks, beats: [thoughtful], intensity: [0.0, 1.0], energy: mid, duration: 3}

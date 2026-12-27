@@ -1,0 +1,23 @@
+{
+  "name": "Sitting",
+  "version": "1.0",
+  "description": "",
+  "offsets": {
+    "spine": {
+      "x": 3
+    },
+    "leftUpperLeg": {
+      "x": -85
+    },
+    "leftLowerLeg": {
+      "x": 85
+    },
+    "rightUpperLeg": {
+      "x": -85
+    },
+    "rightLowerLeg": {
+      "x": 85
+    }
+  },
+  "absolute": {}
+}

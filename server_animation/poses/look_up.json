@@ -1,0 +1,14 @@
+{
+  "name": "Look up",
+  "version": "1.0",
+  "description": "Head and neck tilted up",
+  "offsets": {
+    "head": {
+      "x": -20
+    },
+    "neck": {
+      "x": -8
+    }
+  },
+  "absolute": {}
+}
